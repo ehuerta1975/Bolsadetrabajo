@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESCALA® — Bolsa de Trabajo</title>
+<link rel="stylesheet" href="escala-ds-base.css">
+<style>
+
+/* ── CRITICAL VIEW SYSTEM ── */
+/* Force entire RH sidebar dark */
+#view-rh.active .sidebar,
+#view-rh.active .sidebar *,
+#view-rh.active .sidebar-brand,
+#view-rh.active .sidebar-user,
+#view-rh.active .sidebar-nav,
+#view-rh.active .sidebar-footer,
+#view-rh.active .nav-section-label,
+#view-rh.active .nav-item {
+  background-color: #1D212F !important;
+}
+#view-rh.active .nav-item.active {
+  background-color: rgba(219,68,38,0.15) !important;
+}
+#view-rh.active .nav-item:hover {
+  background-color: rgba(255,255,255,0.05) !important;
+}
+
+.app-view { display: none !important; }
+.app-view.active { display: block !important; }
+
+/* ── LANDING ── */
+.landing-nav{position:fixed;top:0;left:0;right:0;height:64px;z-index:9999;background:rgba(249,249,249,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;padding:0 40px;}
+.landing-logo{height:20px;display:block;}
+.landing-hero{position:relative;min-height:440px;background:var(--escala-navy);display:flex;align-items:flex-end;overflow:hidden;padding-top:64px;}
+.landing-hero-bg{position:absolute;inset:0;background-image:url('01-hero-pointing.jpg');background-size:cover;background-position:center 30%;opacity:.22;}
+.landing-hero-content{position:relative;z-index:1;padding:56px 40px 52px;max-width:600px;}
+.landing-eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--escala-orange);margin-bottom:16px;}
+.landing-eyebrow-line{display:block;width:24px;height:1px;background:var(--escala-orange);}
+.landing-h1{font-size:44px;font-weight:300;line-height:1.1;color:#fff;margin-bottom:14px;}
+.landing-h1 em{font-style:italic;color:var(--escala-orange);}
+.landing-desc{font-size:15px;color:rgba(255,255,255,.5);line-height:1.7;font-weight:300;max-width:460px;}
+.landing-sections{display:grid;grid-template-columns:repeat(3,1fr);max-width:1040px;margin:-44px auto 0;padding:0 40px 80px;gap:16px;position:relative;z-index:2;}
+.landing-card{background:#fff;border:1px solid var(--border-subtle);border-radius:8px;padding:32px 28px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;user-select:none;}
+.landing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--border-subtle);transition:background .2s;}
+.landing-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,.1);}
+.landing-card:hover::before,.landing-card-orange::before{background:var(--escala-orange);}
+.landing-card-orange{border-color:rgba(219,68,38,.18);}
+.landing-card-dark{background:var(--escala-navy);}
+.landing-card-dark::before{background:rgba(255,255,255,.08);}
+.landing-card-dark:hover::before{background:var(--escala-orange);}
+.landing-card-icon{width:52px;height:52px;border-radius:6px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--escala-orange);}
+.landing-card-orange .landing-card-icon{background:var(--escala-orange-100);}
+.landing-card-dark .landing-card-icon{background:rgba(255,255,255,.07);color:rgba(255,255,255,.65);}
+.landing-card-label{font-size:19px;font-weight:400;color:var(--fg-1);margin-bottom:8px;}
+.landing-card-dark .landing-card-label{color:#fff;}
+.landing-card-desc{font-size:13px;color:var(--fg-3);line-height:1.65;}
+.landing-card-dark .landing-card-desc{color:rgba(255,255,255,.42);}
+.landing-card-arrow{font-size:18px;color:var(--escala-orange);margin-top:20px;display:block;transition:transform .2s;}
+.landing-card:hover .landing-card-arrow{transform:translateX(5px);}
+/* RH LOGIN */
+.rh-login-wrap{min-height:100vh;background:var(--gray-50);display:flex;align-items:center;justify-content:center;padding:24px;}
+.rh-login-box{background:#fff;border:1px solid var(--border-subtle);border-radius:8px;padding:40px;width:100%;max-width:400px;box-shadow:0 4px 24px rgba(0,0,0,.06);}
+.rh-login-title{font-size:20px;font-weight:400;color:var(--fg-1);text-align:center;margin-bottom:4px;}
+.rh-login-sub{font-size:12px;color:var(--fg-3);text-align:center;margin-bottom:28px;}
+.rh-field{margin-bottom:16px;}
+.rh-field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-3);margin-bottom:5px;}
+.rh-input{width:100%;height:40px;padding:0 12px;border:1px solid var(--border-default);border-radius:4px;background:var(--gray-50);font-family:var(--font);font-size:14px;color:var(--fg-1);outline:none;transition:border-color .12s;}
+.rh-input:focus{border-color:var(--escala-orange);background:#fff;}
+.rh-login-error{font-size:12px;color:#C0392B;min-height:18px;margin-bottom:8px;text-align:center;}
+.rh-login-btn{width:100%;height:40px;background:var(--escala-navy);color:#fff;border:none;border-radius:999px;font-family:var(--font);font-size:13px;cursor:pointer;transition:background .15s;margin-bottom:14px;}
+.rh-login-btn:hover{background:var(--escala-orange);}
+.rh-login-back{display:block;text-align:center;font-size:12px;color:var(--fg-3);text-decoration:none;}
+.rh-login-back:hover{color:var(--fg-1);}
+@media(max-width:768px){
+  .landing-sections{grid-template-columns:1fr;padding:0 20px 48px;margin-top:-20px;}
+  .landing-hero-content{padding:40px 20px;}
+  .landing-h1{font-size:28px;}
+  .landing-nav{padding:0 20px;}
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg-page);color:var(--fg-2);font-size:14px;line-height:1.5;}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  height:64px;background:rgba(242,242,242,0.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border-subtle);
+}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 40px;height:100%;display:flex;align-items:center;gap:40px;}
+.nav-logo img{height:22px;display:block;}
+.nav-breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-3);}
+.nav-breadcrumb a{color:var(--fg-3);text-decoration:none;transition:color .12s;}
+.nav-breadcrumb a:hover{color:var(--fg-1);}
+.nav-breadcrumb-sep{color:var(--gray-300);}
+.nav-breadcrumb-current{color:var(--fg-1);}
+.nav-links{display:flex;gap:24px;align-items:center;margin-left:auto;}
+.nav-links a{font-size:13px;color:var(--fg-2);text-decoration:none;transition:color .12s;}
+.nav-links a:hover{color:var(--fg-1);}
+.nav-links a.active{color:var(--fg-1);font-weight:400;}
+.btn-cta{
+  display:inline-flex;align-items:center;height:36px;padding:0 20px;
+  background:var(--escala-orange);color:#fff;border:none;border-radius:var(--radius-pill);
+  font-family:var(--font);font-size:13px;cursor:pointer;transition:background .12s;
+  text-decoration:none;white-space:nowrap;
+}
+.btn-cta:hover{background:var(--escala-orange-700);}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;margin-left:auto;}
+.nav-hamburger span{display:block;width:20px;height:1.5px;background:var(--fg-1);}
+.mobile-menu{display:none;position:fixed;inset:0;top:64px;background:var(--gray-100);z-index:99;padding:24px 20px;flex-direction:column;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:15px;color:var(--fg-1);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--border-subtle);}
+
+/* ── HERO ── */
+.hero{background:var(--escala-navy);position:relative;overflow:hidden;}
+.hero-img{position:absolute;inset:0;background-image:url('01-hero-pointing.jpg');background-size:cover;background-position:center 30%;opacity:.18;}
+.hero-inner{max-width:1280px;margin:0 auto;padding:88px 40px 96px;position:relative;z-index:1;}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.hero-eyebrow-line{width:24px;height:1px;background:var(--escala-orange);}
+.hero-eyebrow-text{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--escala-orange);font-weight:400;}
+.hero h1{font-size:48px;font-weight:300;line-height:1.1;color:#fff;max-width:540px;margin-bottom:16px;}
+.hero h1 em{font-style:italic;color:var(--escala-orange);}
+.hero-desc{font-size:16px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.5);max-width:440px;margin-bottom:36px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-hero{
+  display:inline-flex;align-items:center;height:40px;padding:0 24px;
+  border-radius:var(--radius-pill);font-family:var(--font);font-size:13px;
+  cursor:pointer;transition:background .12s;text-decoration:none;
+}
+.btn-hero-primary{background:var(--escala-orange);color:#fff;border:none;}
+.btn-hero-primary:hover{background:var(--escala-orange-700);}
+.btn-hero-ghost{background:transparent;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.2);}
+.btn-hero-ghost:hover{border-color:rgba(255,255,255,.5);color:#fff;}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);margin-top:64px;border-top:1px solid rgba(255,255,255,.08);}
+.hero-stat{padding:24px 0;}
+.hero-stat-num{font-size:32px;font-weight:300;color:#fff;line-height:1;font-variant-numeric:tabular-nums;}
+.hero-stat-num em{color:var(--escala-orange);font-style:normal;}
+.hero-stat-label{font-size:11px;color:rgba(255,255,255,.38);letter-spacing:.08em;text-transform:uppercase;margin-top:6px;}
+.hero-bar{height:3px;background:var(--escala-orange);}
+
+/* ── SEARCH ── */
+.search-wrap{background:var(--gray-0);border-bottom:1px solid var(--border-subtle);}
+.search-inner{max-width:1280px;margin:0 auto;padding:20px 40px;}
+.search-row{display:flex;gap:8px;margin-bottom:14px;}
+.search-field{flex:1;position:relative;}
+.search-field svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--gray-400);pointer-events:none;}
+.search-input{
+  width:100%;height:40px;padding:0 12px 0 38px;
+  border:1px solid var(--border-default);border-radius:var(--radius-sm);
+  background:var(--gray-50);font-family:var(--font);font-size:14px;color:var(--fg-1);outline:none;transition:border-color .12s;
+}
+.search-input:focus{border-color:var(--border-focus);box-shadow:var(--ring-focus);background:var(--gray-0);}
+.search-input::placeholder{color:var(--fg-4);}
+.search-select{
+  height:40px;padding:0 32px 0 12px;min-width:170px;
+  border:1px solid var(--border-default);border-radius:var(--radius-sm);
+  background:var(--gray-50);font-family:var(--font);font-size:14px;color:var(--fg-2);outline:none;
+  appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23AEAEAE' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;transition:border-color .12s;
+}
+.search-select:focus{border-color:var(--border-focus);}
+.search-btn{
+  height:40px;padding:0 20px;background:var(--escala-orange);color:#fff;border:none;border-radius:var(--radius-pill);
+  font-family:var(--font);font-size:13px;cursor:pointer;transition:background .12s;white-space:nowrap;
+}
+.search-btn:hover{background:var(--escala-orange-700);}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.chips-label{font-size:11px;color:var(--fg-4);letter-spacing:.08em;text-transform:uppercase;margin-right:4px;}
+.chip{
+  height:28px;padding:0 12px;border:1px solid var(--border-default);border-radius:var(--radius-pill);
+  font-size:12px;cursor:pointer;transition:all .12s;color:var(--fg-3);background:var(--gray-0);
+  font-family:var(--font);display:inline-flex;align-items:center;
+}
+.chip:hover{border-color:var(--escala-orange);color:var(--escala-orange);}
+.chip.active{border-color:var(--escala-orange);color:var(--escala-orange);background:var(--escala-orange-100);}
+
+/* ── LAYOUT ── */
+.layout{max-width:1280px;margin:0 auto;padding:36px 40px;display:grid;grid-template-columns:272px 1fr;gap:32px;align-items:start;}
+/* Bolsa sidebar — normal flow, NOT fixed */
+#view-bolsa .sidebar{position:relative !important;top:auto !important;width:auto !important;height:auto !important;background:transparent !important;display:block !important;overflow-y:visible !important;flex-direction:column;}
+/* ── Bolsa sidebar: reset ALL RH sidebar rules ── */
+#view-bolsa .sidebar { 
+  position: relative !important; width: auto !important; 
+  height: auto !important; background: transparent !important;
+  display: block !important; flex-direction: column !important;
+  overflow-y: visible !important; top: auto !important;
+  bottom: auto !important; left: auto !important; z-index: auto !important;
+}
+#view-bolsa .sidebar-block { 
+  background: var(--gray-0) !important; 
+  border: 1px solid var(--border-subtle) !important;
+}
+
+/* RH sidebar — fixed, scoped to RH view only */
+
+
+
+/* ── SIDEBAR ── */
+.sidebar-block{background:var(--gray-0);border:1px solid var(--border-subtle);padding:20px;margin-bottom:8px;border-radius:var(--radius-md);position:relative;z-index:1;}
+.sidebar-heading{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-4);font-weight:400;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border-subtle);}
+.filter-row{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-size:13px;color:var(--fg-2);transition:color .12s;}
+.filter-row:hover{color:var(--fg-1);}
+.filter-cb{
+  appearance:none;width:14px;height:14px;border:1px solid var(--border-default);
+  border-radius:var(--radius-xs);cursor:pointer;flex-shrink:0;position:relative;transition:all .12s;
+}
+.filter-cb:checked{background:var(--escala-orange);border-color:var(--escala-orange);}
+.filter-cb:checked::after{content:'';position:absolute;left:4px;top:1.5px;width:4px;height:7px;border:1.5px solid #fff;border-left:none;border-top:none;transform:rotate(45deg);}
+.filter-count{margin-left:auto;font-size:11px;color:var(--fg-4);background:var(--gray-100);padding:1px 6px;border-radius:var(--radius-xs);}
+.sidebar-cta{background:var(--escala-navy);padding:24px;margin-bottom:8px;border-radius:var(--radius-md);border-left:3px solid var(--escala-orange);}
+.sidebar-cta h3{font-size:17px;font-weight:300;color:#fff;margin-bottom:8px;line-height:1.3;}
+.sidebar-cta p{font-size:12px;color:rgba(255,255,255,.45);line-height:1.65;margin-bottom:18px;}
+.btn-block{display:block;width:100%;height:36px;background:var(--escala-orange);color:#fff;border:none;border-radius:var(--radius-pill);font-family:var(--font);font-size:12px;cursor:pointer;transition:background .12s;text-align:center;line-height:36px;text-decoration:none;}
+.btn-block:hover{background:var(--escala-orange-700);}
+
+/* ── JOB LIST ── */
+.jobs-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.jobs-section{min-height:400px;}
+.jobs-count{font-size:13px;color:var(--fg-3);}
+.jobs-count strong{color:var(--fg-1);font-weight:400;}
+.sort-select{height:32px;padding:0 28px 0 10px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;color:var(--fg-2);background:var(--gray-0);outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23AEAEAE' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;}
+
+/* ── JOB CARD ── */
+.job-card{
+  background:var(--gray-0);border:1px solid var(--border-subtle);border-radius:var(--radius-md);
+  padding:22px 24px;margin-bottom:8px;cursor:pointer;transition:border-color .12s;
+  position:relative;overflow:hidden;
+}
+.job-card:hover{border-color:var(--border-default);}
+.job-card.featured{border-color:rgba(219,68,38,.2);}
+.job-card-accent{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--escala-orange);}
+.job-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.job-badges{display:flex;gap:5px;margin-bottom:7px;flex-wrap:wrap;}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;border-radius:var(--radius-xs);}
+.badge-orange{background:var(--escala-orange);color:#fff;}
+.badge-teal{background:var(--brand-teal);color:#fff;}
+.badge-navy{background:var(--brand-deep-blue);color:#fff;}
+.badge-neutral{background:var(--gray-100);color:var(--fg-3);border:1px solid var(--border-subtle);}
+.badge-light{background:var(--gray-200);color:var(--fg-2);}
+.job-title{font-size:17px;font-weight:300;color:var(--fg-1);margin-bottom:5px;line-height:1.25;}
+.job-meta{display:flex;gap:14px;font-size:12px;color:var(--fg-3);flex-wrap:wrap;}
+.job-meta-item{display:flex;align-items:center;gap:5px;}
+.job-meta-item svg{color:var(--fg-4);}
+.save-btn{background:none;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .12s;color:var(--fg-4);}
+.save-btn:hover,.save-btn.saved{border-color:var(--escala-orange);color:var(--escala-orange);}
+.job-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);}
+.job-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.job-tag{height:22px;padding:0 8px;background:var(--gray-50);border:1px solid var(--border-subtle);border-radius:var(--radius-xs);font-size:11px;color:var(--fg-3);display:inline-flex;align-items:center;}
+.job-footer-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.job-date{font-size:11px;color:var(--fg-4);}
+.btn-apply{height:32px;padding:0 16px;background:var(--fg-1);color:var(--gray-0);border:none;border-radius:var(--radius-pill);font-family:var(--font);font-size:12px;cursor:pointer;transition:background .12s;white-space:nowrap;}
+.btn-apply:hover{background:var(--escala-orange);}
+
+/* ── PAGINATION ── */
+.pagination{display:flex;gap:5px;justify-content:center;margin-top:24px;}
+.page-btn{width:32px;height:32px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--gray-0);font-family:var(--font);font-size:13px;cursor:pointer;transition:all .12s;color:var(--fg-3);}
+.page-btn:hover,.page-btn.active{background:var(--escala-orange);border-color:var(--escala-orange);color:#fff;}
+
+/* ── DETAIL PANEL ── */
+.overlay{display:none;position:fixed;inset:0;z-index:150;background:rgba(17,17,16,.45);backdrop-filter:blur(2px);}
+.overlay.open{display:block;}
+.detail-panel{
+  position:fixed;right:0;top:0;bottom:0;width:504px;
+  background:var(--gray-0);overflow-y:auto;
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.2,0,0,1);
+  z-index:160;border-left:1px solid var(--border-subtle);
+}
+.detail-panel.open{transform:translateX(0);}
+.dp-header{background:var(--escala-navy);padding:32px 28px;position:relative;}
+.dp-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--escala-orange);}
+.dp-close{position:absolute;top:16px;right:16px;background:none;border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-sm);color:rgba(255,255,255,.5);width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;font-size:12px;}
+.dp-close:hover{border-color:rgba(255,255,255,.5);color:#fff;}
+.dp-badge-row{display:flex;gap:5px;margin-bottom:10px;}
+.dp-title{font-size:21px;font-weight:300;color:#fff;margin-bottom:8px;line-height:1.2;}
+.dp-meta{display:flex;gap:12px;font-size:12px;color:rgba(255,255,255,.4);flex-wrap:wrap;}
+.dp-body{padding:24px 28px;}
+.dp-section-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--escala-orange);font-weight:400;margin:20px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--border-subtle);}
+.dp-section-label:first-child{margin-top:0;}
+.dp-text{font-size:13px;line-height:1.75;color:var(--fg-2);}
+.dp-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.dp-list li{font-size:13px;color:var(--fg-2);display:flex;align-items:flex-start;gap:8px;line-height:1.55;}
+.dp-list li::before{content:'–';color:var(--escala-orange);flex-shrink:0;margin-top:1px;}
+.dp-benefits{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.benefit{padding:9px 12px;background:var(--gray-50);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);font-size:12px;color:var(--fg-2);display:flex;align-items:center;gap:7px;}
+.dp-footer{padding:16px 28px;border-top:1px solid var(--border-subtle);background:var(--gray-50);display:flex;gap:8px;position:sticky;bottom:0;}
+.btn-ghost{flex:1;height:36px;background:var(--gray-0);color:var(--fg-1);border:1px solid var(--border-default);border-radius:var(--radius-pill);font-family:var(--font);font-size:13px;cursor:pointer;transition:all .12s;text-align:center;}
+.btn-ghost:hover{border-color:var(--fg-1);}
+.dp-footer .btn-block{flex:2;line-height:36px;}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(17,17,16,.45);z-index:200;align-items:flex-start;justify-content:center;padding:24px;overflow-y:auto;backdrop-filter:blur(2px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--gray-0);width:100%;max-width:700px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);margin:auto;animation:fadeUp .22s ease;position:relative;overflow:hidden;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.m-header{background:var(--escala-navy);padding:26px 32px;position:relative;}
+.m-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--escala-orange);}
+.m-close{position:absolute;top:14px;right:14px;background:none;border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-sm);color:rgba(255,255,255,.5);width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;font-size:12px;}
+.m-close:hover{border-color:rgba(255,255,255,.5);color:#fff;}
+.m-eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--escala-orange);margin-bottom:7px;}
+.m-header h2{font-size:20px;font-weight:300;color:#fff;margin-bottom:6px;}
+.m-header-meta{font-size:12px;color:rgba(255,255,255,.4);}
+.m-progress{height:2px;background:var(--border-subtle);}
+.m-progress-fill{height:100%;background:var(--escala-orange);transition:width .3s ease;}
+.m-stepper{display:flex;align-items:center;padding:14px 32px;border-bottom:1px solid var(--border-subtle);background:var(--gray-50);overflow-x:auto;gap:0;}
+.step{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-4);white-space:nowrap;cursor:pointer;padding:4px 0;transition:color .12s;}
+.step.active{color:var(--escala-orange);}
+.step.done{color:var(--brand-teal);}
+.step-num{width:20px;height:20px;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;}
+.step.done .step-num{background:var(--brand-teal);border-color:var(--brand-teal);color:#fff;}
+.step.active .step-num{background:var(--escala-orange);border-color:var(--escala-orange);color:#fff;}
+.step-sep{flex:1;height:1px;background:var(--border-subtle);margin:0 10px;min-width:16px;}
+.m-page{display:none;}
+.m-page.active{display:block;}
+.m-body{padding:28px 32px;}
+.f-section{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--escala-orange);margin:22px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--border-subtle);}
+.f-section:first-child{margin-top:0;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.f-field{margin-bottom:12px;}
+.f-field label{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-3);margin-bottom:5px;}
+.f-field label .req{color:var(--escala-orange);}
+.f-input{width:100%;height:40px;padding:0 12px;border:1px solid var(--border-default);border-radius:var(--radius-sm);background:var(--gray-50);font-family:var(--font);font-size:14px;color:var(--fg-1);outline:none;transition:border-color .12s;}
+.f-input:focus{border-color:var(--border-focus);box-shadow:var(--ring-focus);background:var(--gray-0);}
+.f-input::placeholder{color:var(--fg-4);}
+textarea.f-input{height:auto;min-height:88px;padding:10px 12px;resize:vertical;}
+.f-select{width:100%;height:40px;padding:0 32px 0 12px;border:1px solid var(--border-default);border-radius:var(--radius-sm);background:var(--gray-50);font-family:var(--font);font-size:14px;color:var(--fg-1);outline:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23AEAEAE' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;transition:border-color .12s;}
+.f-select:focus{border-color:var(--border-focus);box-shadow:var(--ring-focus);}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cb-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2);cursor:pointer;}
+.cb-item input{cursor:pointer;accent-color:var(--escala-orange);width:14px;height:14px;}
+/* Lang sliders */
+.lang-hdr{display:grid;grid-template-columns:130px 1fr 48px;gap:12px;margin-bottom:6px;}
+.lang-hdr-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--fg-4);}
+.lang-row{display:grid;grid-template-columns:130px 1fr 48px;align-items:center;gap:12px;margin-bottom:10px;}
+.lang-static{font-size:13px;color:var(--fg-1);}
+.lang-slider{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--border-default);outline:none;cursor:pointer;border-radius:1px;}
+.lang-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--escala-orange);cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--escala-orange);border-radius:50%;}
+.lang-slider::-moz-range-thumb{width:14px;height:14px;background:var(--escala-orange);cursor:pointer;border:2px solid #fff;border-radius:50%;}
+.lang-pct{font-size:12px;font-weight:400;color:var(--escala-orange);text-align:right;font-variant-numeric:tabular-nums;}
+.add-lang-btn{background:none;border:1px dashed var(--border-default);border-radius:var(--radius-sm);height:32px;padding:0 14px;font-family:var(--font);font-size:12px;color:var(--fg-3);cursor:pointer;transition:all .12s;margin-top:4px;display:inline-flex;align-items:center;gap:5px;}
+.add-lang-btn:hover{border-color:var(--escala-orange);color:var(--escala-orange);}
+/* Software grid */
+.sw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;}
+.sw-item{display:flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);font-size:12px;color:var(--fg-2);cursor:pointer;transition:all .12s;user-select:none;background:var(--gray-0);}
+.sw-item:hover{border-color:var(--border-default);}
+.sw-item.selected{border-color:var(--escala-orange);background:var(--escala-orange-100);color:var(--escala-orange);}
+.sw-item input{accent-color:var(--escala-orange);cursor:pointer;flex-shrink:0;}
+/* Excel level */
+.xl-row{display:flex;gap:7px;flex-wrap:wrap;}
+.xl-btn{height:32px;padding:0 14px;border:1px solid var(--border-default);border-radius:var(--radius-sm);font-family:var(--font);font-size:12px;color:var(--fg-2);cursor:pointer;background:var(--gray-0);transition:all .12s;}
+.xl-btn.sel{border-color:var(--escala-orange);color:var(--escala-orange);background:var(--escala-orange-100);}
+/* Upload */
+.upload-zone{border:1px dashed var(--border-default);border-radius:var(--radius-sm);padding:24px;text-align:center;cursor:pointer;transition:all .2s;background:var(--gray-50);position:relative;}
+.upload-zone:hover{border-color:var(--escala-orange);background:var(--escala-orange-100);}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.upload-text{font-size:13px;color:var(--fg-3);margin-bottom:3px;}
+.upload-text strong{color:var(--escala-orange);}
+.upload-hint{font-size:11px;color:var(--fg-4);}
+.upload-ok{display:none;align-items:center;gap:8px;background:var(--brand-teal-100);border:1px solid var(--brand-teal);border-radius:var(--radius-sm);padding:9px 12px;margin-top:6px;font-size:13px;color:var(--brand-deep-blue);}
+.privacy{font-size:11px;color:var(--fg-3);line-height:1.65;padding:12px 14px;background:var(--gray-50);border-left:2px solid var(--border-subtle);border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-top:6px;}
+.privacy a{color:var(--escala-orange);}
+.m-footer{padding:18px 32px;border-top:1px solid var(--border-subtle);background:var(--gray-50);display:flex;justify-content:space-between;align-items:center;}
+.m-footer-note{font-size:11px;color:var(--fg-4);}
+.m-nav-btns{display:flex;gap:8px;}
+.btn-prev{height:36px;padding:0 20px;background:var(--gray-0);color:var(--fg-1);border:1px solid var(--border-default);border-radius:var(--radius-pill);font-family:var(--font);font-size:13px;cursor:pointer;transition:all .12s;}
+.btn-prev:hover{border-color:var(--fg-1);}
+.btn-next{height:36px;padding:0 24px;background:var(--fg-1);color:var(--gray-0);border:none;border-radius:var(--radius-pill);font-family:var(--font);font-size:13px;cursor:pointer;transition:background .12s;}
+.btn-next:hover{background:var(--escala-orange);}
+.btn-submit{height:36px;padding:0 24px;background:var(--escala-orange);color:#fff;border:none;border-radius:var(--radius-pill);font-family:var(--font);font-size:13px;cursor:pointer;transition:background .12s;}
+.btn-submit:hover{background:var(--escala-orange-700);}
+/* Success */
+.success{display:none;text-align:center;padding:56px 32px;}
+.success-icon{width:52px;height:52px;background:var(--escala-orange);border-radius:var(--radius-md);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;}
+.success h3{font-size:22px;font-weight:300;margin-bottom:10px;color:var(--fg-1);}
+.success p{font-size:14px;color:var(--fg-3);line-height:1.7;max-width:360px;margin:0 auto 24px;}
+
+/* ── FOOTER ── */
+footer{background:var(--escala-navy);border-top:2px solid var(--escala-orange);margin-top:64px;}
+.footer-inner{max-width:1280px;margin:0 auto;padding:52px 40px 28px;display:grid;grid-template-columns:1fr auto auto auto;gap:64px;}
+.footer-brand img{height:22px;display:block;margin-bottom:14px;}
+.footer-brand p{font-size:12px;color:rgba(255,255,255,.4);line-height:1.7;}
+.footer-col-title{font-size:12px;font-weight:400;color:#fff;text-decoration:underline;text-underline-offset:3px;margin-bottom:12px;}
+.footer-col a{display:block;font-size:12px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:7px;transition:color .12s;}
+.footer-col a:hover{color:#fff;}
+.footer-soc{display:flex;flex-direction:column;gap:10px;}
+.footer-soc a{font-size:12px;color:rgba(255,255,255,.6);text-decoration:none;display:flex;align-items:center;gap:10px;transition:color .12s;}
+.footer-soc a:hover{color:#fff;}
+.footer-bottom{max-width:1280px;margin:0 auto;padding:18px 40px;border-top:1px solid var(--escala-navy-600);display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{font-size:11px;color:rgba(255,255,255,.25);font-style:italic;}
+.footer-te-escucha{display:flex;align-items:center;gap:10px;}
+.footer-te-escucha span{font-size:12px;color:rgba(255,255,255,.5);}
+.footer-te-escucha em{color:var(--escala-orange);font-style:italic;}
+.footer-te-escucha a{font-size:11px;color:rgba(255,255,255,.4);text-decoration:underline;}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding:20px;}
+  .sidebar{display:none;}
+  nav .nav-links{display:none;}
+  .nav-hamburger{display:flex;}
+  .hero-inner{padding:56px 20px 64px;}
+  .hero h1{font-size:32px;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .search-inner{padding:16px 20px;}
+  .search-row{flex-direction:column;}
+  .search-select{min-width:auto;}
+  .footer-inner{grid-template-columns:1fr;gap:28px;padding:32px 20px 20px;}
+  .footer-bottom{flex-direction:column;gap:12px;padding:16px 20px;text-align:center;}
+  .detail-panel{width:100%;}
+  .modal{border-radius:0;min-height:100vh;}
+  .modal-overlay{padding:0;align-items:flex-start;}
+  .m-body{padding:20px;}
+  .m-header{padding:20px;}
+  .m-footer{padding:14px 20px;}
+  .f-row{grid-template-columns:1fr;}
+  .sw-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+  .hero h1{font-size:26px;}
+  .hero-stats{grid-template-columns:1fr;}
+  .sw-grid{grid-template-columns:1fr;}
+  .cb-grid{grid-template-columns:1fr;}
+}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--gray-200);}
+
+
+:root {
+  --escala-orange:#DB4426; --escala-orange-700:#e8634a; --escala-orange-100:#FDF2EF;
+  --off-white:#F9F9F9; --border:#E8E8E8; --dark:#1D212F;
+  --text:#2a2a2a; --teal:#79A79C; --deep-blue:#043A43;
+  --light-gray:#D7D7D7; --medium-gray:#343434; --sidebar-w:240px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);background:var(--gray-25);color:var(--fg-1);display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+
+
+
+.sidebar-brand-name sup{color:var(--escala-orange);font-size:9px;}
+
+
+
+#view-rh .sidebar-user-info{}
+
+
+
+
+
+
+
+
+
+
+.sidebar-footer a{font-size:11.5px;color:rgba(255,255,255,0.3);text-decoration:none;display:block;margin-bottom:4px;transition:color .15s;}
+.sidebar-footer a:hover{color:rgba(255,255,255,0.7);}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:white;border-bottom:1px solid var(--border-subtle);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;}
+.topbar-title{font-size:15px;font-weight:600;color:var(--escala-navy);}
+.topbar-actions{display:flex;gap:10px;align-items:center;}
+.btn-primary{background:var(--escala-orange);color:white;border:none;padding:9px 20px;font-family:var(--font);font-size:12.5px;font-weight:600;letter-spacing:0.06em;cursor:pointer;transition:background .2s;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary:hover{background:var(--escala-orange-700);}
+.btn-outline{background:white;color:var(--escala-navy);border:1.5px solid var(--border-subtle);padding:8px 16px;font-family:var(--font);font-size:12.5px;font-weight:500;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+.btn-outline:hover{border-color:var(--escala-navy);}
+.content{padding:28px 32px;flex:1;}
+
+/* VIEWS */
+.view{display:none;}
+.view.active{display:block;}
+
+/* STATS CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+.stat-card{background:white;border:1px solid var(--border-subtle);padding:20px 22px;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-card.orange::before{background:var(--escala-orange);}
+.stat-card.teal::before{background:var(--teal);}
+.stat-card.blue::before{background:var(--deep-blue);}
+.stat-card.gray::before{background:var(--light-gray);}
+.stat-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#aaa;font-weight:600;margin-bottom:8px;}
+.stat-num{font-family:var(--font);font-size:36px;color:var(--escala-navy);line-height:1;}
+.stat-sub{font-size:11.5px;color:#bbb;margin-top:5px;}
+.stat-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:28px;opacity:0.12;}
+
+/* SECTION HEADER */
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.section-title{font-family:var(--font);font-size:20px;color:var(--escala-navy);}
+.section-sub{font-size:12.5px;color:#aaa;margin-top:2px;}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--border-subtle);}
+.data-table th{background:#1D212F;color:white;padding:11px 14px;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;text-align:left;white-space:nowrap;}
+.data-table td{padding:12px 14px;font-size:13px;color:#555;border-bottom:1px solid var(--border-subtle);vertical-align:middle;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:#FAFAFA;}
+.data-table .name-cell{font-weight:500;color:var(--escala-navy);}
+.data-table .email-cell{color:#888;font-size:12px;}
+
+/* STATUS BADGES */
+.status{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;}
+.status::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.status-recibido{background:#F0F4F8;color:#607D8B;}.status-recibido::before{background:#607D8B;}
+.status-revision{background:#E8F5F3;color:var(--teal);}.status-revision::before{background:var(--teal);}
+.status-entrevista{background:#EDF7ED;color:#5C7A3E;}.status-entrevista::before{background:#5C7A3E;}
+.status-proceso{background:var(--escala-orange-100);color:var(--escala-orange);}.status-proceso::before{background:var(--escala-orange);}
+.status-contratado{background:#E8EEF0;color:var(--deep-blue);}.status-contratado::before{background:var(--deep-blue);}
+.status-descartado{background:#FEF0EF;color:#C0392B;}.status-descartado::before{background:#C0392B;}
+.status-espera{background:#F3EEF8;color:#9B59B6;}.status-espera::before{background:#9B59B6;}
+
+/* VACANTE CARDS */
+.vacantes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+.vacante-card{background:white;border:1px solid var(--border-subtle);padding:20px;cursor:pointer;transition:all .2s;position:relative;}
+.vacante-card:hover{border-color:var(--escala-orange);box-shadow:0 4px 20px rgba(219,68,38,0.08);}
+.vacante-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:transparent;transition:background .2s;}
+.vacante-card:hover::before,.vacante-card.active-card::before{background:var(--escala-orange);}
+.vacante-card.active-card{border-color:rgba(219,68,38,0.3);}
+.vacante-card-area{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--escala-orange);font-weight:600;margin-bottom:6px;}
+.vacante-card-title{font-family:var(--font);font-size:16px;color:var(--escala-navy);margin-bottom:8px;line-height:1.2;}
+.vacante-card-meta{font-size:12px;color:#aaa;display:flex;flex-direction:column;gap:3px;}
+.vacante-card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);}
+.vacante-pill{font-size:10.5px;font-weight:600;padding:3px 10px;text-transform:uppercase;letter-spacing:0.06em;}
+.pill-abierta{background:#EDF7ED;color:#5C7A3E;}
+.pill-proceso{background:var(--escala-orange-100);color:var(--escala-orange);}
+.pill-cubierta{background:#E8EEF0;color:var(--deep-blue);}
+.vacante-count{font-size:12px;color:#aaa;display:flex;align-items:center;gap:5px;}
+.vacante-count strong{color:var(--escala-navy);}
+
+/* FILTERS BAR */
+.filters-bar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:center;}
+.filter-input{padding:8px 12px;border:1.5px solid var(--border-subtle);background:white;font-family:var(--font);font-size:13px;color:var(--fg-1);outline:none;transition:border-color .2s;min-width:200px;}
+.filter-input:focus{border-color:var(--escala-orange);}
+.filter-select{padding:8px 32px 8px 12px;border:1.5px solid var(--border-subtle);background:white;font-family:var(--font);font-size:13px;color:var(--fg-1);outline:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23aaa' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;}
+.filter-select:focus{border-color:var(--escala-orange);}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,15,15,0.7);z-index:200;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:white;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;animation:modalIn .25s ease;position:relative;}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.modal-header{background:#1D212F;padding:24px 28px;position:relative;}
+.modal-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--escala-orange);}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:1.5px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.55);width:30px;height:30px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.modal-close:hover{border-color:white;color:white;}
+.modal-eyebrow{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--escala-orange);font-weight:600;margin-bottom:7px;}
+.modal-header h2{font-family:var(--font);font-size:22px;color:white;}
+.modal-body{padding:28px;}
+.form-section-title{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--escala-orange);font-weight:700;margin:22px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--border-subtle);}
+.form-section-title:first-child{margin-top:0;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.form-field{margin-bottom:12px;}
+.form-field label{display:block;font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:#999;margin-bottom:5px;}
+.form-field label .req{color:var(--escala-orange);}
+.form-input{width:100%;padding:10px 12px;border:1.5px solid var(--border-subtle);background:var(--gray-25);font-family:var(--font);font-size:13.5px;color:var(--fg-1);outline:none;transition:border-color .2s;}
+.form-input:focus{border-color:var(--escala-orange);background:white;}
+.form-input::placeholder{color:#ccc;}
+textarea.form-input{resize:vertical;min-height:80px;}
+.form-select{width:100%;padding:10px 36px 10px 12px;border:1.5px solid var(--border-subtle);background:var(--gray-25);font-family:var(--font);font-size:13.5px;color:var(--fg-1);outline:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23aaa' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;transition:border-color .2s;}
+.form-select:focus{border-color:var(--escala-orange);background:white;}
+.modal-footer{padding:18px 28px;border-top:1px solid var(--border-subtle);background:var(--gray-25);display:flex;justify-content:flex-end;gap:10px;}
+
+/* CANDIDATE DETAIL PANEL */
+.detail-overlay{display:none;position:fixed;inset:0;z-index:150;background:rgba(15,15,15,0.5);backdrop-filter:blur(3px);}
+.detail-overlay.open{display:block;}
+.detail-panel{position:fixed;right:0;top:0;bottom:0;width:540px;background:white;overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:160;box-shadow:-10px 0 40px rgba(0,0,0,0.12);}
+.detail-panel.open{transform:translateX(0);}
+.detail-header{background:#1D212F;padding:28px 28px;position:relative;}
+.detail-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--escala-orange);}
+.detail-close{position:absolute;top:16px;right:16px;background:none;border:1.5px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.55);width:30px;height:30px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.detail-close:hover{border-color:white;color:white;}
+.detail-name{font-family:var(--font);font-size:22px;color:white;margin-bottom:5px;}
+.detail-meta-row{display:flex;gap:14px;flex-wrap:wrap;}
+.detail-meta-item{font-size:12px;color:rgba(255,255,255,0.45);}
+.detail-body{padding:24px 28px;}
+.detail-section-title{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--escala-orange);font-weight:700;margin:20px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--border-subtle);}
+.detail-section-title:first-child{margin-top:0;}
+.detail-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px;}
+.detail-info-item{}
+.detail-info-label{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#bbb;margin-bottom:3px;font-weight:600;}
+.detail-info-value{font-size:13.5px;color:var(--fg-1);}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.timeline-item{display:flex;gap:14px;padding-bottom:18px;position:relative;}
+.timeline-item::before{content:'';position:absolute;left:15px;top:28px;bottom:0;width:1px;background:var(--border-subtle);}
+.timeline-item:last-child::before{display:none;}
+.timeline-dot{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid var(--border-subtle);background:white;z-index:1;}
+.timeline-dot.orange{border-color:var(--escala-orange);background:var(--escala-orange-100);}
+.timeline-dot.teal{border-color:var(--teal);background:#E8F5F3;}
+.timeline-content{}
+.timeline-action{font-size:13px;font-weight:500;color:var(--escala-navy);}
+.timeline-meta{font-size:11.5px;color:#bbb;margin-top:2px;}
+.timeline-note{font-size:12.5px;color:#666;margin-top:5px;background:var(--gray-25);padding:8px 10px;border-left:3px solid var(--border-subtle);}
+
+/* STATUS SELECT */
+.status-select-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+.status-btn{padding:7px 14px;font-family:var(--font);font-size:11.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border:1.5px solid var(--border-subtle);background:white;cursor:pointer;transition:all .15s;color:#888;}
+.status-btn:hover,.status-btn.selected{border-color:var(--escala-orange);color:var(--escala-orange);background:var(--escala-orange-100);}
+
+/* NOTE BOX */
+.note-box{display:flex;gap:8px;margin-top:8px;}
+.note-input{flex:1;padding:9px 12px;border:1.5px solid var(--border-subtle);font-family:var(--font);font-size:13px;outline:none;background:var(--gray-25);transition:border-color .2s;}
+.note-input:focus{border-color:var(--escala-orange);background:white;}
+.btn-note{background:#1D212F;color:white;border:none;padding:9px 16px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;transition:background .2s;white-space:nowrap;}
+.btn-note:hover{background:var(--escala-orange);}
+
+/* TAGS */
+.tag{display:inline-block;padding:3px 9px;background:var(--gray-25);border:1px solid var(--border-subtle);font-size:11.5px;color:#777;margin:2px;}
+.tag.skill{border-color:var(--teal);color:var(--teal);background:#E8F5F3;}
+
+/* PAGINATION */
+.pagination{display:flex;gap:6px;margin-top:16px;justify-content:flex-end;}
+.page-btn{width:32px;height:32px;border:1.5px solid var(--border-subtle);background:white;font-family:var(--font);font-size:12.5px;cursor:pointer;transition:all .15s;color:#777;}
+.page-btn:hover,.page-btn.active{background:var(--escala-orange);border-color:var(--escala-orange);color:white;}
+
+/* TOOLTIP ACTION */
+.action-btn{background:none;border:1.5px solid var(--border-subtle);padding:5px 10px;font-family:var(--font);font-size:11.5px;cursor:pointer;transition:all .15s;color:#888;}
+.action-btn:hover{border-color:var(--escala-orange);color:var(--escala-orange);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:#ddd;}
+
+
+:root{--orange:var(--escala-orange);--orange-light:#e8634a;--orange-pale:#FDF2EF;--off-white:#F9F9F9;--border:#E8E8E8;--dark:#1D212F;--text:#2a2a2a;--teal:#79A79C;--deep-blue:#043A43;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);background:var(--gray-25);color:var(--fg-1);min-height:100vh;}
+
+nav{background:rgba(242,242,242,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;border-bottom:3px solid var(--escala-orange);}
+.nav-brand{font-size:16px;font-weight:600;letter-spacing:0.12em;color:white;}
+.nav-brand sup{color:var(--escala-orange);font-size:9px;}
+.nav-user{display:flex;align-items:center;gap:10px;}
+.nav-avatar{width:32px;height:32px;background:var(--escala-orange);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;}
+.nav-username{font-size:13px;color:rgba(255,255,255,0.7);}
+
+.hero-bar{background:white;padding:28px 40px;border-bottom:1px solid var(--border-subtle);}
+.hero-eyebrow{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--escala-orange);font-weight:600;margin-bottom:6px;}
+.hero-name{font-family:var(--font);font-size:26px;color:var(--escala-navy);margin-bottom:4px;}
+.hero-sub{font-size:13.5px;color:#aaa;}
+
+.container{max-width:900px;margin:0 auto;padding:32px 40px;}
+
+.section-title{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--escala-orange);font-weight:700;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border-subtle);}
+
+/* POSTULATION CARD */
+.postulation-card{background:white;border:1px solid var(--border-subtle);padding:24px;margin-bottom:16px;position:relative;overflow:hidden;transition:box-shadow .2s;}
+.postulation-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.06);}
+.postulation-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;}
+.pc-recibido::before{background:#607D8B;}
+.pc-revision::before{background:var(--teal);}
+.pc-entrevista::before{background:#5C7A3E;}
+.pc-proceso::before{background:var(--escala-orange);}
+.pc-contratado::before{background:var(--deep-blue);}
+.pc-descartado::before{background:#C0392B;}
+.pc-espera::before{background:#9B59B6;}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.pc-area{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--escala-orange);font-weight:600;margin-bottom:5px;}
+.pc-title{font-family:var(--font);font-size:19px;color:var(--escala-navy);margin-bottom:5px;}
+.pc-meta{font-size:12.5px;color:#aaa;display:flex;gap:14px;flex-wrap:wrap;}
+.status-badge{padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;flex-shrink:0;}
+.sb-recibido{background:#F0F4F8;color:#607D8B;}
+.sb-revision{background:#E8F5F3;color:var(--teal);}
+.sb-entrevista{background:#EDF7ED;color:#5C7A3E;}
+.sb-proceso{background:var(--escala-orange-100);color:var(--escala-orange);}
+.sb-contratado{background:#E8EEF0;color:var(--deep-blue);}
+.sb-descartado{background:#FEF0EF;color:#C0392B;}
+.sb-espera{background:#F3EEF8;color:#9B59B6;}
+.pc-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);}
+.pc-date{font-size:12px;color:#bbb;}
+
+/* PIPELINE */
+.pipeline{display:flex;align-items:center;margin:20px 0;overflow-x:auto;padding-bottom:4px;}
+.pipeline-step{display:flex;flex-direction:column;align-items:center;min-width:90px;}
+.pipeline-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border-subtle);background:white;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;z-index:1;transition:all .2s;}
+.pipeline-dot.done{background:var(--teal);border-color:var(--teal);color:white;}
+.pipeline-dot.current{background:var(--escala-orange);border-color:var(--escala-orange);color:white;box-shadow:0 0 0 4px var(--escala-orange-100);}
+.pipeline-label{font-size:10px;color:#bbb;margin-top:6px;text-align:center;letter-spacing:0.02em;}
+.pipeline-label.done{color:var(--teal);}
+.pipeline-label.current{color:var(--escala-orange);font-weight:600;}
+.pipeline-line{flex:1;height:2px;background:var(--border-subtle);min-width:20px;margin-bottom:18px;}
+.pipeline-line.done{background:var(--teal);}
+
+/* INFO GRID */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.info-item{}
+.info-label{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#bbb;font-weight:600;margin-bottom:3px;}
+.info-value{font-size:13.5px;color:var(--fg-1);}
+
+/* TAGS */
+.tag{display:inline-block;padding:3px 9px;background:var(--gray-25);border:1px solid var(--border-subtle);font-size:11.5px;color:#777;margin:2px;}
+.tag.skill{border-color:var(--teal);color:var(--teal);background:#E8F5F3;}
+
+/* DOCS */
+.doc-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-subtle);}
+.doc-row:last-child{border-bottom:none;}
+.doc-name{font-size:13.5px;color:var(--fg-1);display:flex;align-items:center;gap:9px;}
+.doc-date{font-size:12px;color:#bbb;}
+.btn-link{background:none;border:none;color:var(--escala-orange);font-family:var(--font);font-size:12.5px;cursor:pointer;text-decoration:underline;}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:flex;gap:14px;padding-bottom:18px;position:relative;}
+.tl-item::before{content:'';position:absolute;left:15px;top:28px;bottom:0;width:1px;background:var(--border-subtle);}
+.tl-item:last-child::before{display:none;}
+.tl-dot{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid var(--border-subtle);background:white;z-index:1;}
+.tl-dot.active{border-color:var(--escala-orange);background:var(--escala-orange-100);}
+.tl-dot.done{border-color:var(--teal);background:#E8F5F3;}
+.tl-action{font-size:13px;font-weight:500;color:var(--escala-navy);}
+.tl-meta{font-size:11.5px;color:#bbb;margin-top:2px;}
+.tl-msg{font-size:12.5px;color:#555;margin-top:5px;background:var(--gray-25);padding:8px 10px;border-left:3px solid var(--escala-orange);}
+
+/* NEXT STEPS */
+.next-card{background:rgba(242,242,242,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:24px;position:relative;overflow:hidden;}
+.next-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--escala-orange);}
+.next-card h3{font-family:var(--font);font-size:20px;color:white;margin-bottom:8px;}
+.next-card p{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border-subtle);margin-bottom:24px;}
+.tab{padding:12px 20px;font-size:13px;cursor:pointer;color:#aaa;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;font-weight:500;}
+.tab:hover{color:var(--fg-1);}
+.tab.active{color:var(--escala-orange);border-bottom-color:var(--escala-orange);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+footer{background:rgba(242,242,242,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:24px 40px;margin-top:60px;border-top:3px solid var(--escala-orange);text-align:center;}
+footer p{font-size:12px;color:rgba(255,255,255,0.35);}
+
+@media(max-width:640px){
+  nav{padding:0 20px;}
+  .container{padding:20px;}
+  .hero-bar{padding:20px;}
+  .info-grid{grid-template-columns:1fr;}
+  .pipeline-step{min-width:60px;}
+  .pipeline-label{font-size:9px;}
+}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:#ddd;}
+
+
+/* ══ RH PANEL — complete sidebar CSS ══ */
+#view-rh.active { min-height: 100vh; }
+#view-rh.active .main { margin-left: 240px; display: flex; flex-direction: column; min-height: 100vh; }
+#view-rh.active .sidebar { background-color: #1D212F !important;
+  position: fixed !important;
+  top: 0; left: 0; bottom: 0;
+  width: 240px;
+  background: #1D212F !important;
+  display: flex !important;
+  flex-direction: column !important;
+  z-index: 50;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#view-rh .sidebar-brand {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  flex-shrink: 0;
+  background: #1D212F;
+}
+#view-rh .sidebar-brand-name { font-size: 15px; font-weight: 600; letter-spacing: .12em; color: white; }
+#view-rh .sidebar-brand-sub  { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+#view-rh .sidebar-user {
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+#view-rh .sidebar-avatar {
+  width: 32px; height: 32px;
+  background: #DB4426;
+  display: flex !important;
+  align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: white; flex-shrink: 0;
+}
+#view-rh .sidebar-user-name { font-size: 12.5px; color: white; font-weight: 500; }
+#view-rh .sidebar-user-role { font-size: 10.5px; color: rgba(255,255,255,0.4); }
+#view-rh.active .sidebar-nav {
+  flex: 1 !important;
+  padding: 12px 0;
+  overflow-y: auto;
+  display: block !important;
+}
+#view-rh .nav-section-label {
+  display: block !important;
+  font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.45) !important; padding: 10px 20px 4px; font-weight: 600;
+  background: #1D212F;
+}
+#view-rh .nav-item {
+  display: flex !important;
+  align-items: center; gap: 10px;
+  padding: 10px 20px; font-size: 13px;
+  color: rgba(255,255,255,0.75) !important;
+  cursor: pointer; transition: all .15s;
+  text-decoration: none; border-left: 3px solid transparent;
+  background: #1D212F;
+}
+#view-rh .nav-item:hover { color: white; background: rgba(255,255,255,0.04); }
+#view-rh .nav-item.active { color: white; background: rgba(219,68,38,0.12); border-left-color: #DB4426; }
+#view-rh .nav-item-icon { font-size: 15px; width: 18px; text-align: center; }
+#view-rh .nav-item-badge {
+  margin-left: auto; background: #DB4426; color: white;
+  font-size: 10px; font-weight: 700; padding: 1px 7px; min-width: 20px; text-align: center;
+}
+#view-rh .sidebar-footer {
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  flex-shrink: 0;
+  background: #1D212F !important;
+}
+#view-rh .sidebar-footer a {
+  font-size: 11.5px; color: rgba(255,255,255,0.35);
+  text-decoration: none; display: block; margin-bottom: 4px; transition: color .15s;
+}
+#view-rh .sidebar-footer a:hover { color: rgba(255,255,255,0.7); }
+
+</style>
+</head>
+<body>
+
+<div class="app-view active" id="view-landing">
+  <div class="landing-nav">
+    <img src="wordmark-black.png" alt="ESCALA" class="landing-logo">
+  </div>
+  <div class="landing-hero">
+    <div class="landing-hero-bg"></div>
+    <div class="landing-hero-content">
+      <div class="landing-eyebrow"><span class="landing-eyebrow-line"></span>Talento · ESCALA®</div>
+      <h1 class="landing-h1">Ya eres líder.<br><em>Ahora sé un Escalo.</em></h1>
+      <p class="landing-desc">Gestionamos proyectos de construcción a gran escala en México desde 1990. Buscamos profesionales que construyan junto a nosotros.</p>
+    </div>
+  </div>
+  <div class="landing-sections">
+    <div class="landing-card" onclick="goToVacantes()">
+      <div class="landing-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+      <div class="landing-card-label">Ver vacantes</div>
+      <div class="landing-card-desc">Consulta las oportunidades de carrera disponibles y aplica a la que se ajuste a tu perfil.</div>
+      <span class="landing-card-arrow">→</span>
+    </div>
+    <div class="landing-card landing-card-orange" onclick="goToEnviarCV()">
+      <div class="landing-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+      <div class="landing-card-label">Enviar CV</div>
+      <div class="landing-card-desc">¿No ves tu puesto ideal? Déjanos tu perfil y te contactamos cuando surja una oportunidad.</div>
+      <span class="landing-card-arrow">→</span>
+    </div>
+    <div class="landing-card landing-card-dark" onclick="goToRHLogin()">
+      <div class="landing-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <div class="landing-card-label">Acceso RH</div>
+      <div class="landing-card-desc">Panel interno para el equipo de Recursos Humanos y administradores del sistema.</div>
+      <span class="landing-card-arrow">→</span>
+    </div>
+  </div>
+</div>
+
+<div class="app-view" id="view-rh-login">
+  <div class="rh-login-wrap">
+    <div class="rh-login-box">
+      <img src="wordmark-black.png" alt="ESCALA" style="height:22px;display:block;margin:0 auto 28px;">
+      <div class="rh-login-title">Acceso restringido</div>
+      <div class="rh-login-sub">Panel de Recursos Humanos · ESCALA®</div>
+      <div class="rh-field"><label>Correo electrónico</label><input type="email" class="rh-input" id="loginEmail" placeholder="usuario@escala.com.mx"></div>
+      <div class="rh-field"><label>Contraseña</label><input type="password" class="rh-input" id="loginPass" placeholder="••••••••"></div>
+      <div class="rh-login-error" id="loginError"></div>
+      <button class="rh-login-btn" onclick="doLogin()">Ingresar al panel</button>
+      <a href="#" class="rh-login-back" onclick="goToLanding();return false;">← Regresar al inicio</a>
+    </div>
+  </div>
+</div>
+
+<div class="app-view" id="view-bolsa">
+
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://escala.com.mx" class="nav-logo"><img src="wordmark-black.png" alt="ESCALA"></a>
+    <div class="nav-breadcrumb">
+      <a href="https://escala.com.mx">Inicio</a>
+      <span class="nav-breadcrumb-sep">/</span>
+      <a href="https://escala.com.mx/acerca-de-escala/sobre-nosotros">Acerca de ESCALA</a>
+      <span class="nav-breadcrumb-sep">/</span>
+      <a href="https://escala.com.mx/acerca-de-escala/talento/">Talento</a>
+      <span class="nav-breadcrumb-sep">/</span>
+      <span class="nav-breadcrumb-current">Bolsa de trabajo</span>
+    </div>
+    <nav class="nav-links">
+      <a href="https://escala.com.mx/servicios/gerencia-de-proyectos">Servicios</a>
+      <a href="https://escala.com.mx/sectores/industrial">Sectores</a>
+      <a href="https://escala.com.mx/oap/">OAP</a>
+      <a href="https://escala.com.mx/acerca-de-escala/sobre-nosotros">Acerca de ESCALA</a>
+      <a href="#" class="btn-cta" onclick="ESCALA.goToLanding();return false;" style="background:var(--gray-100);color:var(--fg-1);">← Inicio</a>
+      <a href="https://escala.com.mx/contacto/">Contacto</a>
+    </nav>
+    <button class="nav-hamburger" onclick="ESCALA.toggleMenuFn()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="https://escala.com.mx">Inicio</a>
+  <a href="https://escala.com.mx/servicios/gerencia-de-proyectos">Servicios</a>
+  <a href="https://escala.com.mx/sectores/industrial">Sectores</a>
+  <a href="https://escala.com.mx/acerca-de-escala/talento/">Talento</a>
+  <a href="https://escala.com.mx/contacto/">Contacto</a>
+  <a href="#" onclick="ESCALA.openModalFn('spontaneous');ESCALA.toggleMenuFn();return false;" style="color:var(--escala-orange);">Enviar CV</a>
+</div>
+
+<div class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><div class="hero-eyebrow-line"></div><span class="hero-eyebrow-text">Oportunidades de carrera</span></div>
+    <h1>Ser un Escalo<br>es ser un <em>líder.</em></h1>
+    <p class="hero-desc">Gestionamos proyectos de construcción a gran escala en México desde 1990. Buscamos profesionales que construyan junto a nosotros.</p>
+    <div class="hero-actions">
+      <a href="#vacantes" class="btn-hero btn-hero-primary">Ver vacantes</a>
+      <a href="#" onclick="ESCALA.openModalFn('spontaneous');return false;" class="btn-hero btn-hero-ghost">Enviar CV</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num"><em>+</em>600</div><div class="hero-stat-label">Escalos activos</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">8</div><div class="hero-stat-label">Oficinas en México</div></div>
+      <div class="hero-stat"><div class="hero-stat-num"><em>+</em>34</div><div class="hero-stat-label">Años de experiencia</div></div>
+      <div class="hero-stat"><div class="hero-stat-num"><em>+</em>1,000</div><div class="hero-stat-label">Proyectos realizados</div></div>
+    </div>
+  </div>
+  <div class="hero-bar"></div>
+</div>
+
+<div class="search-wrap">
+  <div class="search-inner">
+    <div class="search-row">
+      <div class="search-field" style="flex:2;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5l4 4"/></svg>
+        <input class="search-input" type="text" placeholder="Puesto, especialidad o palabra clave">
+      </div>
+      <select class="search-select"><option>Todas las ciudades</option><option>Monterrey, N.L.</option><option>Ciudad de México</option><option>Guadalajara, Jal.</option><option>Querétaro</option><option>Cancún / Riviera Maya</option><option>Mérida, Yuc.</option></select>
+      <select class="search-select"><option>Todas las áreas</option><option>Proyectos</option><option>Administración</option><option>Recursos Humanos</option><option>Oficina de Adm. de Proyectos</option><option>Desarrollo de Negocios</option><option>Sistemas</option></select>
+      <button class="search-btn">Buscar</button>
+    </div>
+    <div class="chips">
+      <span class="chips-label">Filtros rápidos</span>
+      <span class="chip active" onclick="ESCALA.toggleChipFn(this)">Tiempo completo</span>
+      <span class="chip" onclick="ESCALA.toggleChipFn(this)">Híbrido / remoto</span>
+      <span class="chip" onclick="ESCALA.toggleChipFn(this)">Senior</span>
+      <span class="chip" onclick="ESCALA.toggleChipFn(this)">Junior</span>
+      <span class="chip" onclick="ESCALA.toggleChipFn(this)">Monterrey</span>
+      <span class="chip" onclick="ESCALA.toggleChipFn(this)">CDMX</span>
+      <span class="chip" onclick="ESCALA.toggleChipFn(this)">Prácticas</span>
+    </div>
+  </div>
+</div>
+
+<div class="layout" id="vacantes">
+  <aside class="sidebar">
+    <div class="sidebar-block">
+      <div class="sidebar-heading">Área</div>
+      <label class="filter-row"><input type="checkbox" class="filter-cb" checked><span>Proyectos</span><span class="filter-count">12</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Administración</span><span class="filter-count">5</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Recursos Humanos</span><span class="filter-count">3</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Of. Adm. de Proyectos</span><span class="filter-count">4</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Desarrollo de Negocios</span><span class="filter-count">2</span></label>
+    </div>
+    <div class="sidebar-block">
+      <div class="sidebar-heading">Ubicación</div>
+      <label class="filter-row"><input type="checkbox" class="filter-cb" checked><span>Monterrey, N.L.</span><span class="filter-count">10</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Ciudad de México</span><span class="filter-count">7</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Guadalajara, Jal.</span><span class="filter-count">4</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Cancún / Riviera Maya</span><span class="filter-count">5</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Querétaro</span><span class="filter-count">3</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Mérida, Yuc.</span><span class="filter-count">2</span></label>
+    </div>
+    <div class="sidebar-block">
+      <div class="sidebar-heading">Modalidad</div>
+      <label class="filter-row"><input type="checkbox" class="filter-cb" checked><span>Presencial</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Híbrido</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Remoto</span></label>
+    </div>
+    <div class="sidebar-block">
+      <div class="sidebar-heading">Nivel</div>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Junior (0–3 años)</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Semi-senior (3–6 años)</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb" checked><span>Senior (6+ años)</span></label>
+      <label class="filter-row"><input type="checkbox" class="filter-cb"><span>Director / manager</span></label>
+    </div>
+    <div class="sidebar-cta">
+      <h3>¿No encuentras tu puesto ideal?</h3>
+      <p>Déjanos tu CV y te contactamos cuando surja una oportunidad.</p>
+      <button class="btn-block" onclick="ESCALA.openModalFn('spontaneous')">Enviar CV</button>
+    </div>
+  </aside>
+
+  <div>
+    <div class="jobs-hdr">
+      <div class="jobs-count"><strong>23 vacantes</strong> disponibles</div>
+      <select class="sort-select"><option>Más recientes primero</option><option>Relevancia</option><option>Ubicación A–Z</option></select>
+    </div>
+
+    <div class="job-card featured" onclick="ESCALA.openDetailFn('Gerente de Proyectos Senior','Monterrey, N.L.','Proyectos','Senior','Tiempo completo')">
+      <div class="job-card-accent"></div>
+      <div class="job-card-top">
+        <div>
+          <div class="job-badges"><span class="badge badge-orange">Destacada</span><span class="badge badge-navy">Senior</span><span class="badge badge-neutral">Proyectos</span></div>
+          <div class="job-title">Gerente de Proyectos Senior</div>
+          <div class="job-meta">
+            <span class="job-meta-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Monterrey, N.L.</span>
+            <span class="job-meta-item">Presencial</span>
+            <span class="job-meta-item">Tiempo completo</span>
+          </div>
+        </div>
+        <button class="save-btn" onclick="event.stopPropagation();this.classList.toggle('saved')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg></button>
+      </div>
+      <div class="job-footer">
+        <div class="job-tags"><span class="job-tag">MS Project</span><span class="job-tag">Revit</span><span class="job-tag">Contratación por especialidades</span></div>
+        <div class="job-footer-right"><span class="job-date">Hace 2 días</span><button class="btn-apply" onclick="event.stopPropagation();ESCALA.openModalFn('Gerente de Proyectos Senior')">Aplicar</button></div>
+      </div>
+    </div>
+
+    <div class="job-card" onclick="ESCALA.openDetailFn('Arquitecto BIM / VDC Manager','Ciudad de México','Sistemas','Semi-senior','Híbrido')">
+      <div class="job-card-top">
+        <div>
+          <div class="job-badges"><span class="badge badge-teal">Nuevo</span><span class="badge badge-neutral">Sistemas</span></div>
+          <div class="job-title">Arquitecto BIM / VDC Manager</div>
+          <div class="job-meta"><span class="job-meta-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Ciudad de México</span><span class="job-meta-item">Híbrido</span><span class="job-meta-item">Tiempo completo</span></div>
+        </div>
+        <button class="save-btn" onclick="event.stopPropagation();this.classList.toggle('saved')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg></button>
+      </div>
+      <div class="job-footer">
+        <div class="job-tags"><span class="job-tag">Revit</span><span class="job-tag">Navisworks</span><span class="job-tag">ACC</span><span class="job-tag">BIM 360</span></div>
+        <div class="job-footer-right"><span class="job-date">Ayer</span><button class="btn-apply" onclick="event.stopPropagation();ESCALA.openModalFn('Arquitecto BIM / VDC Manager')">Aplicar</button></div>
+      </div>
+    </div>
+
+    <div class="job-card" onclick="ESCALA.openDetailFn('Controlador de Costos y Presupuestos','Cancún, Q.R.','Administración','Senior','Presencial')">
+      <div class="job-card-top">
+        <div>
+          <div class="job-badges"><span class="badge badge-navy">Senior</span><span class="badge badge-neutral">Administración</span></div>
+          <div class="job-title">Controlador de Costos y Presupuestos</div>
+          <div class="job-meta"><span class="job-meta-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Cancún, Q.R.</span><span class="job-meta-item">Presencial</span><span class="job-meta-item">Tiempo completo</span></div>
+        </div>
+        <button class="save-btn" onclick="event.stopPropagation();this.classList.toggle('saved')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg></button>
+      </div>
+      <div class="job-footer">
+        <div class="job-tags"><span class="job-tag">Neodata</span><span class="job-tag">Excel avanzado</span><span class="job-tag">OPUS</span></div>
+        <div class="job-footer-right"><span class="job-date">Hace 4 días</span><button class="btn-apply" onclick="event.stopPropagation();ESCALA.openModalFn('Controlador de Costos y Presupuestos')">Aplicar</button></div>
+      </div>
+    </div>
+
+    <div class="job-card" onclick="ESCALA.openDetailFn('Residente de Obra — Sector Industrial','Monterrey, N.L.','Proyectos','Semi-senior','Presencial')">
+      <div class="job-card-top">
+        <div>
+          <div class="job-badges"><span class="badge badge-neutral">Proyectos</span></div>
+          <div class="job-title">Residente de Obra — Sector Industrial</div>
+          <div class="job-meta"><span class="job-meta-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Monterrey, N.L.</span><span class="job-meta-item">Presencial</span><span class="job-meta-item">Tiempo completo</span></div>
+        </div>
+        <button class="save-btn" onclick="event.stopPropagation();this.classList.toggle('saved')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg></button>
+      </div>
+      <div class="job-footer">
+        <div class="job-tags"><span class="job-tag">Construcción industrial</span><span class="job-tag">Naves</span><span class="job-tag">Programación de obra</span></div>
+        <div class="job-footer-right"><span class="job-date">Hace 1 sem.</span><button class="btn-apply" onclick="event.stopPropagation();ESCALA.openModalFn('Residente de Obra — Sector Industrial')">Aplicar</button></div>
+      </div>
+    </div>
+
+    <div class="job-card" onclick="ESCALA.openDetailFn('Gerente de Proyectos — Sector Turismo','Mérida, Yuc.','Proyectos','Senior','Presencial')">
+      <div class="job-card-top">
+        <div>
+          <div class="job-badges"><span class="badge badge-teal">Nuevo</span><span class="badge badge-navy">Senior</span><span class="badge badge-neutral">Proyectos</span></div>
+          <div class="job-title">Gerente de Proyectos — Sector Turismo</div>
+          <div class="job-meta"><span class="job-meta-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Mérida, Yuc.</span><span class="job-meta-item">Presencial</span><span class="job-meta-item">Tiempo completo</span></div>
+        </div>
+        <button class="save-btn" onclick="event.stopPropagation();this.classList.toggle('saved')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg></button>
+      </div>
+      <div class="job-footer">
+        <div class="job-tags"><span class="job-tag">Hotelería</span><span class="job-tag">Owner's rep</span><span class="job-tag">PMI</span></div>
+        <div class="job-footer-right"><span class="job-date">Hace 2 días</span><button class="btn-apply" onclick="event.stopPropagation();ESCALA.openModalFn('Gerente de Proyectos — Sector Turismo')">Aplicar</button></div>
+      </div>
+    </div>
+
+    <div class="job-card" onclick="ESCALA.openDetailFn('Practicante de Arquitectura / Ingeniería','Guadalajara, Jal.','Proyectos','Practicante','Presencial')">
+      <div class="job-card-top">
+        <div>
+          <div class="job-badges"><span class="badge badge-light">Practicante</span><span class="badge badge-neutral">Proyectos</span></div>
+          <div class="job-title">Practicante de Arquitectura / Ingeniería</div>
+          <div class="job-meta"><span class="job-meta-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Guadalajara, Jal.</span><span class="job-meta-item">Presencial</span><span class="job-meta-item">6 meses</span></div>
+        </div>
+        <button class="save-btn" onclick="event.stopPropagation();this.classList.toggle('saved')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg></button>
+      </div>
+      <div class="job-footer">
+        <div class="job-tags"><span class="job-tag">AutoCAD</span><span class="job-tag">Excel</span><span class="job-tag">Disponibilidad inmediata</span></div>
+        <div class="job-footer-right"><span class="job-date">Hace 3 días</span><button class="btn-apply" onclick="event.stopPropagation();ESCALA.openModalFn('Practicante de Arquitectura / Ingeniería')">Aplicar</button></div>
+      </div>
+    </div>
+
+    <div class="pagination">
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">4</button>
+      <button class="page-btn">›</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="wordmark-white.png" alt="ESCALA">
+      <p>Blvd. Antonio L. Rodríguez 1884,<br>Santa María. Torre I — PH3.<br>Monterrey, N.L. 64650</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Mapa del sitio</div>
+      <a href="https://escala.com.mx">Inicio</a>
+      <a href="https://escala.com.mx/servicios/gerencia-de-proyectos">Servicios</a>
+      <a href="https://escala.com.mx/sectores/industrial">Sectores</a>
+      <a href="https://escala.com.mx/oap/">OAP</a>
+      <a href="https://escala.com.mx/acerca-de-escala/sobre-nosotros">Sobre nosotros</a>
+      <a href="https://escala.com.mx/acerca-de-escala/talento/">Talento</a>
+      <a href="https://escala.com.mx/contacto/">Contacto</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Talento</div>
+      <a href="#">Bolsa de trabajo</a>
+      <a href="#">Enviar CV</a>
+      <a href="#">Portal de Escalos</a>
+      <a href="https://escala.com.mx/politicas-de-privacidad/">Políticas de privacidad</a>
+    </div>
+    <div>
+      <div class="footer-col-title" style="margin-bottom:14px;">Síguenos</div>
+      <div class="footer-soc">
+        <a href="https://www.linkedin.com/company/escalaapp/" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,.6)" style="flex-shrink:0"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.65 4.76 6.1V21H18.5v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H10z"/></svg> LinkedIn</a>
+        <a href="https://www.instagram.com/escala.com.mx" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5" style="flex-shrink:0"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="rgba(255,255,255,.6)"/></svg> Instagram</a>
+        <a href="https://twitter.com/EscalaGerencia" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,.6)" style="flex-shrink:0"><path d="M18.244 2H21l-6.523 7.45L22.5 22h-7.07l-5.54-7.246L3.5 22H.745l7.04-8.04L0 2h7.245l5.01 6.625zm-1.227 18h1.84L7.25 4H5.25z"/></svg> X (Twitter)</a>
+        <a href="https://wa.me/8118048289" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,.6)" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.524 3.66 1.438 5.168L2 22l4.978-1.417A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 ESCALA Administración Profesional de Proyectos. Todos los derechos reservados.</p>
+    <div class="footer-te-escucha">
+      <span>ESCALA <em>te escucha</em> —</span>
+      <a href="#">Línea de denuncia anónima</a>
+    </div>
+  </div>
+</footer>
+
+<!-- DETAIL PANEL -->
+<div class="overlay" id="dpOverlay" onclick="ESCALA.closeDetailFn()"></div>
+<div class="detail-panel" id="dp">
+  <div class="dp-header">
+    <button class="dp-close" onclick="ESCALA.closeDetailFn()">✕</button>
+    <div class="dp-badge-row" id="dpBadges"></div>
+    <div class="dp-title" id="dpTitle"></div>
+    <div class="dp-meta" id="dpMeta"></div>
+  </div>
+  <div class="dp-body">
+    <div class="dp-section-label">Sobre el puesto</div>
+    <p class="dp-text">En ESCALA buscamos profesionales que quieran crecer en una empresa líder con más de 34 años de trayectoria. El candidato ideal tiene sólidos conocimientos técnicos, habilidades de liderazgo y un enfoque orientado a resultados.</p>
+    <div class="dp-section-label">Responsabilidades</div>
+    <ul class="dp-list">
+      <li>Gestión integral del proyecto desde planeación hasta cierre, asegurando tiempo, costo y calidad.</li>
+      <li>Coordinación de contratistas, proveedores y equipos multidisciplinarios.</li>
+      <li>Elaboración y seguimiento de programa de obra, presupuesto y reportes ejecutivos.</li>
+      <li>Identificación y gestión de riesgos potenciales del proyecto.</li>
+      <li>Comunicación directa con el cliente y representación del propietario ante terceros.</li>
+    </ul>
+    <div class="dp-section-label">Perfil requerido</div>
+    <ul class="dp-list">
+      <li>Licenciatura en Ingeniería Civil, Arquitectura o carrera afín (titulado).</li>
+      <li>6+ años de experiencia en proyectos de construcción a gran escala.</li>
+      <li>Dominio de MS Project, Revit o herramientas BIM.</li>
+      <li>Inglés intermedio–avanzado (deseable).</li>
+      <li>Certificación PMP, CMAA o equivalente (deseable).</li>
+    </ul>
+    <div class="dp-section-label">Beneficios</div>
+    <div class="dp-benefits">
+      <div class="benefit">Prestaciones superiores a ley</div>
+      <div class="benefit">Plan de carrera y desarrollo</div>
+      <div class="benefit">Seguro de gastos médicos</div>
+      <div class="benefit">Vacaciones adicionales</div>
+      <div class="benefit">Equipo de trabajo (laptop)</div>
+      <div class="benefit">Capacitación continua</div>
+      <div class="benefit">Apoyo de gasolina</div>
+      <div class="benefit">Bono por desempeño</div>
+    </div>
+  </div>
+  <div class="dp-footer">
+    <button class="btn-ghost">Guardar</button>
+    <button class="btn-block" onclick="ESCALA.openModalFn('dp')";>Postularme</button>
+  </div>
+</div>
+
+<!-- APPLICATION MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)ESCALA.closeModalFn()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div id="modalForm">
+      <div class="m-header">
+        <button class="m-close" onclick="ESCALA.closeModalFn()">✕</button>
+        <div class="m-eyebrow">Postulación — ESCALA®</div>
+        <h2 id="mJobTitle">Gerente de Proyectos Senior</h2>
+        <div class="m-header-meta" id="mJobMeta">Monterrey, N.L. · Tiempo completo</div>
+      </div>
+      <div class="m-progress"><div class="m-progress-fill" id="mProg" style="width:25%"></div></div>
+      <div class="m-stepper">
+        <div class="step active" id="stab-1" onclick="ESCALA.goStepFn(1)"><div class="step-num">1</div>Personal</div>
+        <div class="step-sep"></div>
+        <div class="step" id="stab-2" onclick="ESCALA.goStepFn(2)"><div class="step-num">2</div>Profesional</div>
+        <div class="step-sep"></div>
+        <div class="step" id="stab-3" onclick="ESCALA.goStepFn(3)"><div class="step-num">3</div>Idiomas y software</div>
+        <div class="step-sep"></div>
+        <div class="step" id="stab-4" onclick="ESCALA.goStepFn(4)"><div class="step-num">4</div>Documentos</div>
+      </div>
+
+      <!-- PAGE 1 -->
+      <div class="m-page active" id="mp-1">
+        <div class="m-body">
+          <div class="f-section">Información personal</div>
+          <div class="f-row">
+            <div class="f-field"><label>Nombre(s) <span class="req">*</span></label><input class="f-input" type="text" placeholder="Tu nombre"></div>
+            <div class="f-field"><label>Apellidos <span class="req">*</span></label><input class="f-input" type="text" placeholder="Tus apellidos"></div>
+          </div>
+          <div class="f-row">
+            <div class="f-field"><label>Correo electrónico <span class="req">*</span></label><input class="f-input" type="email" placeholder="nombre@correo.com"></div>
+            <div class="f-field"><label>Teléfono / WhatsApp <span class="req">*</span></label><input class="f-input" type="tel" placeholder="+52 81 XXXX XXXX"></div>
+          </div>
+          <div class="f-row">
+            <div class="f-field"><label>Ciudad de residencia <span class="req">*</span></label><select class="f-select"><option value="">Selecciona</option><option>Monterrey, N.L.</option><option>Ciudad de México</option><option>Guadalajara, Jal.</option><option>Querétaro</option><option>Cancún, Q.R.</option><option>Mérida, Yuc.</option><option>Otra ciudad</option></select></div>
+            <div class="f-field"><label>LinkedIn (opcional)</label><input class="f-input" type="url" placeholder="linkedin.com/in/tu-perfil"></div>
+          </div>
+          <div class="f-row">
+            <div class="f-field"><label>Disponibilidad de inicio <span class="req">*</span></label><select class="f-select"><option>Inmediata</option><option>2 semanas</option><option>1 mes</option><option>Más de 1 mes</option></select></div>
+            <div class="f-field"><label>Fecha de nacimiento</label><input class="f-input" type="date"></div>
+          </div>
+          <div class="f-field"><label>Disponibilidad para reubicarme</label><div class="cb-grid"><label class="cb-item"><input type="checkbox">Monterrey, N.L.</label><label class="cb-item"><input type="checkbox">Ciudad de México</label><label class="cb-item"><input type="checkbox">Guadalajara, Jal.</label><label class="cb-item"><input type="checkbox">Cancún / Riviera Maya</label><label class="cb-item"><input type="checkbox">Mérida, Yuc.</label><label class="cb-item"><input type="checkbox">Cualquier ciudad</label></div></div>
+        </div>
+        <div class="m-footer"><span class="m-footer-note">Paso 1 de 4</span><div class="m-nav-btns"><button class="btn-next" onclick="ESCALA.goStepFn(2)">Siguiente</button></div></div>
+      </div>
+
+      <!-- PAGE 2 -->
+      <div class="m-page" id="mp-2">
+        <div class="m-body">
+          <div class="f-section">Formación académica</div>
+          <div class="f-row">
+            <div class="f-field"><label>Grupo / área de interés <span class="req">*</span></label>
+<select class="f-select" id="sel-grupo" onchange="ESCALA.filtrarPuestosFn(this.value)">
+  <option value="">Selecciona un grupo</option>
+  <option value="operacion">Operación</option>
+  <option value="administracion">Administración</option>
+  <option value="rh">Recursos Humanos</option>
+  <option value="oap">Oficina de Administración de Proyectos</option>
+  <option value="negocios">Desarrollo de Negocios</option>
+  <option value="sistemas">Sistemas</option>
+</select></div>
+<div class="f-field"><label>Puesto de interés <span class="req">*</span></label>
+<select class="f-select" id="sel-puesto" name="puesto_interes">
+  <option value="">Selecciona primero un grupo</option>
+</select></div>
+<div class="f-field"><label>Carrera / especialidad <span class="req">*</span></label><select class="f-select" name="carrera"><option value="">Selecciona</option><option>Ingeniería Civil</option><option>Arquitectura</option><option>Ingeniería Industrial</option><option>Ingeniería Mecánica</option><option>Administración de Empresas</option><option>Ingeniería en Sistemas / TI</option><option>Administración de Proyectos</option><option>Otra</option></select></div>
+            <div class="f-field"><label>Grado máximo <span class="req">*</span></label><select class="f-select"><option>Licenciatura / Ingeniería</option><option>Maestría</option><option>Doctorado</option><option>Técnico Superior</option></select></div>
+          </div>
+          <div class="f-row">
+            <div class="f-field"><label>Institución educativa</label><input class="f-input" type="text" placeholder="UANL, ITESM, UNAM..."></div>
+            <div class="f-field"><label>Estatus de titulación</label><select class="f-select"><option>Titulado</option><option>Pasante</option><option>Trunca</option></select></div>
+          </div>
+          <div class="f-section">Experiencia laboral</div>
+          <div class="f-row">
+            <div class="f-field"><label>Años de experiencia <span class="req">*</span></label><select class="f-select"><option value="">Selecciona</option><option>Menos de 1 año</option><option>1–3 años</option><option>3–6 años</option><option>6–10 años</option><option>Más de 10 años</option></select></div>
+            <div class="f-field"><label>Empresa actual / más reciente</label><input class="f-input" type="text" placeholder="Nombre de la empresa"></div>
+          </div>
+          <div class="f-field"><label>Puesto actual / más reciente</label><input class="f-input" type="text" placeholder="Ej. Residente de Obra, GP Jr."></div>
+          <div class="f-section">Sectores de experiencia</div>
+          <div class="cb-grid"><label class="cb-item"><input type="checkbox">Industrial / Manufactura</label><label class="cb-item"><input type="checkbox">Usos Mixtos / Comercial</label><label class="cb-item"><input type="checkbox">Turismo / Hotelería</label><label class="cb-item"><input type="checkbox">Residencial Vertical</label><label class="cb-item"><input type="checkbox">Infraestructura</label><label class="cb-item"><input type="checkbox">Gobierno / Institucional</label></div>
+          <div class="f-section">Presentación</div>
+          <div class="f-field"><label>Carta de presentación (opcional)</label><textarea class="f-input" placeholder="Cuéntanos brevemente por qué quieres unirte a ESCALA y qué valor puedes aportar al equipo."></textarea></div>
+        </div>
+        <div class="m-footer"><span class="m-footer-note">Paso 2 de 4</span><div class="m-nav-btns"><button class="btn-prev" onclick="ESCALA.goStepFn(1)">Anterior</button><button class="btn-next" onclick="ESCALA.goStepFn(3)">Siguiente</button></div></div>
+      </div>
+
+      <!-- PAGE 3 -->
+      <div class="m-page" id="mp-3">
+        <div class="m-body">
+          <div class="f-section">Idiomas</div>
+          <div class="lang-hdr"><div></div><div class="lang-hdr-labels"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><div></div></div>
+          <div class="lang-row"><span class="lang-static">Español</span><input type="range" class="lang-slider" min="0" max="100" value="100" oninput="ESCALA.updatePctFn(this,'lp0')"><span class="lang-pct" id="lp0">100%</span></div>
+          <div class="lang-row"><span class="lang-static">Inglés</span><input type="range" class="lang-slider" min="0" max="100" value="50" oninput="ESCALA.updatePctFn(this,'lp1')"><span class="lang-pct" id="lp1">50%</span></div>
+          <div id="extraLangs"></div>
+          <button type="button" class="add-lang-btn" onclick="ESCALA.addLangFn()">+ Agregar idioma</button>
+
+          <div class="f-section" style="margin-top:22px;">Software y herramientas</div>
+          <p style="font-size:12px;color:var(--fg-4);margin-bottom:10px;">Selecciona los que manejas</p>
+          <div class="sw-grid">
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> Office 365</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> Revit</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> Navisworks</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> Autodesk Constr. Cloud</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> Neodata</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> OPUS</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> BIM 360</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> MS Project</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> AutoCAD</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> Primavera P6</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> Power BI</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> SAP</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> Procore</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> Sketchup</label>
+            <label class="sw-item" onclick="ESCALA.toggleSwFn(this)"><input type="checkbox"> Lumion</label>
+          </div>
+          <div class="f-field"><label>Otros software / herramientas</label><input class="f-input" type="text" placeholder="Ej. Asta Powerproject, DroneDeploy, Bluebeam..."></div>
+          <div class="f-section">Nivel de Excel</div>
+          <div class="xl-row">
+            <button type="button" class="xl-btn" id="xl-basic" onclick="ESCALA.selXlFn('basic')">Básico</button>
+            <button type="button" class="xl-btn" id="xl-mid" onclick="ESCALA.selXlFn('mid')">Intermedio</button>
+            <button type="button" class="xl-btn" id="xl-adv" onclick="ESCALA.selXlFn('adv')">Avanzado</button>
+            <button type="button" class="xl-btn" id="xl-macro" onclick="ESCALA.selXlFn('macro')">Macros / VBA</button>
+          </div>
+        </div>
+        <div class="m-footer"><span class="m-footer-note">Paso 3 de 4</span><div class="m-nav-btns"><button class="btn-prev" onclick="ESCALA.goStepFn(2)">Anterior</button><button class="btn-next" onclick="ESCALA.goStepFn(4)">Siguiente</button></div></div>
+      </div>
+
+      <!-- PAGE 4 -->
+      <div class="m-page" id="mp-4">
+        <div class="m-body">
+          <div class="f-section">Documentos</div>
+          <div class="f-field">
+            <label>CV / Currículum <span class="req">*</span></label>
+            <div class="upload-zone"><input type="file" accept=".pdf,.doc,.docx" onchange="ESCALA.handleUploadFn('cv',this)"><div class="upload-text"><strong>Haz clic para subir</strong> o arrastra tu CV aquí</div><div class="upload-hint">PDF, DOC o DOCX — máximo 5 MB</div></div>
+            <div class="upload-ok" id="cvOk">CV subido correctamente — <span id="cvName"></span></div>
+          </div>
+          <div class="f-field">
+            <label>Portafolio / proyectos representativos (opcional)</label>
+            <div class="upload-zone"><input type="file" accept=".pdf,.zip"><div class="upload-text"><strong>Haz clic para subir</strong> tu portafolio</div><div class="upload-hint">PDF o ZIP — máximo 10 MB</div></div>
+          </div>
+          <div class="f-field">
+            <label>Carta de recomendación (opcional)</label>
+            <div class="upload-zone"><input type="file" accept=".pdf,.doc,.docx"><div class="upload-text"><strong>Haz clic para subir</strong> tu carta de recomendación</div><div class="upload-hint">PDF o DOC — máximo 5 MB</div></div>
+          </div>
+          <div class="f-section">Datos adicionales</div>
+          <div class="f-row">
+            <div class="f-field"><label>¿Cómo te enteraste de esta vacante?</label><select class="f-select"><option value="">Selecciona</option><option>Sitio web de ESCALA</option><option>LinkedIn</option><option>Recomendación de un Escalo</option><option>Feria de empleo</option><option>Universidad / bolsa escolar</option><option>Instagram / Facebook</option><option>Otro</option></select></div>
+            <div class="f-field"><label>¿Has trabajado en ESCALA antes?</label><select class="f-select"><option>No</option><option>Sí, actualmente</option><option>Sí, anteriormente</option></select></div>
+          </div>
+          <div class="f-field"><label>Contacto de referencia (opcional)</label><input class="f-input" type="text" placeholder="Nombre y empresa de quien te refiere"></div>
+          <div class="privacy">Al enviar esta solicitud, aceptas que ESCALA® almacene y procese tu información personal para gestionar tu candidatura, de acuerdo con nuestras <a href="https://escala.com.mx/politicas-de-privacidad/" target="_blank">políticas de privacidad</a>. Tu información no será compartida con terceros sin tu consentimiento.</div>
+        </div>
+        <div class="m-footer"><span class="m-footer-note">Paso 4 de 4</span><div class="m-nav-btns"><button class="btn-prev" onclick="ESCALA.goStepFn(3)">Anterior</button><button class="btn-submit" onclick="ESCALA.submitFormFn()">Enviar postulación</button></div></div>
+      </div>
+    </div>
+
+    <div class="success" id="mSuccess">
+      <div class="success-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h3>Postulación enviada</h3>
+      <p>Hemos recibido tu solicitud. Nuestro equipo de Talento revisará tu perfil y se pondrá en contacto en un plazo de 5 a 10 días hábiles.</p>
+      <button class="btn-block" style="max-width:160px;margin:0 auto;" onclick="ESCALA.closeModalFn()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+function openDetail(title,loc,area,lvl,type){
+  document.getElementById('dpTitle').textContent=title;
+  document.getElementById('dpMeta').textContent=loc+' · '+type;
+  const b=document.getElementById('dpBadges');
+  
+  document.getElementById('dpBadges').innerHTML=`<span class="badge" style="border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5);background:transparent;font-size:9px;">${area}</span>`;
+  document.getElementById('dpOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('dp').classList.add('open'),10);
+  document.body.style.overflow='hidden';
+}
+function closeDetail(){document.getElementById('dp').classList.remove('open');setTimeout(()=>document.getElementById('dpOverlay').classList.remove('open'),260);document.body.style.overflow='';}
+let curStep=1;
+function openModal(job){
+  if(job!=='spontaneous'&&job!=='dp')document.getElementById('mJobTitle').textContent=job;
+  else if(job==='spontaneous'){document.getElementById('mJobTitle').textContent='CV';document.getElementById('mJobMeta').textContent='';}
+  document.getElementById('modalForm').style.display='block';
+  document.getElementById('mSuccess').style.display='none';
+  goStep(1);
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  closeDetail();
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function goStep(n){
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('mp-'+i).classList.toggle('active',i===n);
+    const t=document.getElementById('stab-'+i);
+    t.classList.remove('active','done');
+    if(i<n)t.classList.add('done');
+    else if(i===n)t.classList.add('active');
+  });
+  curStep=n;
+  document.getElementById('mProg').style.width=[25,50,75,100][n-1]+'%';
+  document.querySelector('.modal').scrollTop=0;
+}
+function handleUpload(type,input){if(input.files[0]&&type==='cv'){document.getElementById('cvName').textContent=input.files[0].name;document.getElementById('cvOk').style.display='flex';}}
+function submitForm(){document.getElementById('modalForm').style.display='none';document.getElementById('mSuccess').style.display='block';}
+let lc=2;
+function updatePct(sl,id){document.getElementById(id).textContent=sl.value+'%';}
+function addLang(){
+  const id=lc++;const pid='lp'+id;
+  const d=document.createElement('div');d.className='lang-row';
+  d.innerHTML='<input class="f-input" type="text" placeholder="Idioma" style="height:32px;font-size:13px;"><input type="range" class="lang-slider" min="0" max="100" value="50" oninput="updatePct(this,\''+pid+'\')"><span class="lang-pct" id="'+pid+'">50%</span>';
+  document.getElementById('extraLangs').appendChild(d);
+}
+function toggleSw(label){label.classList.toggle('selected');const cb=label.querySelector('input');if(cb)cb.checked=label.classList.contains('selected');}
+const xlBtns=['xl-basic','xl-mid','xl-adv','xl-macro'];
+function selXl(v){xlBtns.forEach(id=>document.getElementById(id).classList.remove('sel'));document.getElementById('xl-'+v).classList.add('sel');}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+
+const PUESTOS = {
+  operacion: [
+    'Director de Proyecto',
+    'Gerente de Proyecto',
+    'Coordinador Jr. CSA',
+    'Coordinador Sr. CSA',
+    'Coordinador Jr. MEP',
+    'Coordinador Sr. MEP',
+    'Coordinador Mr. MEP',
+    'Control Documental',
+    'Gerente BIM',
+    'Coordinador BIM',
+    'Gerente Lean',
+    'Coordinador Lean',
+  ],
+  administracion: [
+    'Gerente Administrativo',
+    'Analista Administrativo',
+    'Contador',
+    'Tesorero',
+    'Auxiliar Administrativo',
+  ],
+  rh: [
+    'Gerente de Recursos Humanos',
+    'Analista de Reclutamiento',
+    'Analista de Nómina',
+    'Coordinador de Talento',
+    'Practicante RH',
+  ],
+  oap: [
+    'Director OAP',
+    'Gerente OAP',
+    'Analista OAP',
+    'Coordinador OAP',
+  ],
+  negocios: [
+    'Director Comercial',
+    'Gerente de Desarrollo de Negocios',
+    'Analista Comercial',
+    'Ejecutivo de Cuentas',
+  ],
+  sistemas: [
+    'Gerente de Sistemas',
+    'Desarrollador Full Stack',
+    'Soporte TI',
+    'Analista de Datos',
+    'Administrador de Infraestructura',
+  ],
+};
+
+function filtrarPuestos(grupo) {
+  const sel = document.getElementById('sel-puesto');
+  sel.innerHTML = '<option value="">Selecciona un puesto</option>';
+  if (!grupo || !PUESTOS[grupo]) return;
+  PUESTOS[grupo].forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p;
+    opt.textContent = p;
+    sel.appendChild(opt);
+  });
+}
+
+</script>
+
+</div>
+
+<div class="app-view" id="view-rh">
+
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <img src="wordmark-white.png" alt="ESCALA" style="height:18px;display:block;margin-bottom:4px;">
+    <div class="sidebar-brand-sub">Panel de Recursos Humanos</div>
+  </div>
+  <div class="sidebar-user">
+    <div class="sidebar-avatar">SR</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Saida Reclutamiento</div>
+      <div class="sidebar-user-role">RH / Talento</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    
+    <a class="nav-item active" onclick="ESCALA.showViewFn('vacantes')"><span class="nav-item-icon">📋</span> Vacantes <span class="nav-item-badge">6</span></a>
+    <div class="nav-section-label">Candidatos</div>
+    <a class="nav-item" onclick="ESCALA.showViewFn('postulaciones')"><span class="nav-item-icon">📥</span> Postulaciones <span class="nav-item-badge">8</span></a>
+    <a class="nav-item" onclick="ESCALA.showViewFn('basedatos')"><span class="nav-item-icon">🗃️</span> Histórico de CVs <span class="nav-item-badge">148</span></a>
+    <div class="nav-section-label">Herramientas</div>
+    <a class="nav-item" onclick="ESCALA.showViewFn('reportes')"><span class="nav-item-icon">📈</span> Reportes</a>
+    
+  </nav>
+  <div class="sidebar-footer">
+    <a href="#">Configuración</a>
+    <a href="#" onclick="ESCALA.goToLanding();return false;">← Salir del panel</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-outline" onclick="ESCALA.exportExcelFn()">↓ Exportar Excel</button>
+      <button class="btn-primary" style="border-radius:999px;" onclick="ESCALA.openNewVacanteFn()">+ Nueva Vacante</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="view active" id="view-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card orange">
+          <div class="stat-label">Candidatos totales</div>
+          <div class="stat-num">148</div>
+          <div class="stat-sub">+12 este mes</div>
+          <div class="stat-icon">👥</div>
+        </div>
+        <div class="stat-card teal">
+          <div class="stat-label">Vacantes activas</div>
+          <div class="stat-num">6</div>
+          <div class="stat-sub">2 urgentes</div>
+          <div class="stat-icon">📋</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-label">En proceso</div>
+          <div class="stat-num">23</div>
+          <div class="stat-sub">Candidatos activos</div>
+          <div class="stat-icon">⚡</div>
+        </div>
+        <div class="stat-card gray">
+          <div class="stat-label">Contratados (2026)</div>
+          <div class="stat-num">9</div>
+          <div class="stat-sub">Meta: 15 este año</div>
+          <div class="stat-icon">✅</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <div class="section-title">Actividad reciente</div>
+          <div class="section-sub">Últimas postulaciones recibidas</div>
+        </div>
+        <button class="btn-outline" onclick="ESCALA.showViewFn('postulaciones')">Ver todas →</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Candidato</th><th>Vacante</th><th>Área</th><th>Fecha</th><th>Estatus</th><th>Acciones</th></tr></thead>
+        <tbody>
+          <tr onclick="ESCALA.openCandidateFn('Ana Martínez','Gerente de Proyectos Senior','Proyectos','Monterrey, N.L.')">
+            <td><div class="name-cell">Ana Martínez</div><div class="email-cell">ana.martinez@gmail.com</div></td>
+            <td>Gerente de Proyectos Senior</td><td>Proyectos</td><td>Hoy, 09:14</td>
+            <td><span class="status status-recibido">Recibido</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Ana Martínez','Gerente de Proyectos Senior','Proyectos','Monterrey, N.L.')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Carlos Vega','Arquitecto BIM','Sistemas','CDMX')">
+            <td><div class="name-cell">Carlos Vega</div><div class="email-cell">cvega@outlook.com</div></td>
+            <td>Arquitecto BIM / VDC Manager</td><td>Sistemas</td><td>Hoy, 08:30</td>
+            <td><span class="status status-revision">En Revisión</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Carlos Vega','Arquitecto BIM','Sistemas','CDMX')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Sofía Reyes','Controlador de Costos','Administración','Cancún')">
+            <td><div class="name-cell">Sofía Reyes</div><div class="email-cell">s.reyes@gmail.com</div></td>
+            <td>Controlador de Costos</td><td>Administración</td><td>Ayer, 17:45</td>
+            <td><span class="status status-entrevista">Entrevista</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Sofía Reyes','Controlador de Costos','Administración','Cancún')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Miguel Torres','Residente de Obra','Proyectos','Monterrey')">
+            <td><div class="name-cell">Miguel Torres</div><div class="email-cell">m.torres@hotmail.com</div></td>
+            <td>Residente de Obra Industrial</td><td>Proyectos</td><td>Ayer, 14:20</td>
+            <td><span class="status status-proceso">En Proceso</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Miguel Torres','Residente de Obra','Proyectos','Monterrey')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Laura Peña','GP Turismo','Proyectos','Mérida')">
+            <td><div class="name-cell">Laura Peña</div><div class="email-cell">lpeña@gmail.com</div></td>
+            <td>GP — Sector Turismo</td><td>Proyectos</td><td>Hace 2 días</td>
+            <td><span class="status status-espera">En Espera</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Laura Peña','GP Turismo','Proyectos','Mérida')">Ver perfil</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── VACANTES ── -->
+    <div class="view" id="view-vacantes">
+      <div class="vacantes-grid">
+        <div class="vacante-card active-card" onclick="ESCALA.showVacanteDetailFn('Gerente de Proyectos Senior')">
+          <div class="vacante-card-area">Proyectos</div>
+          <div class="vacante-card-title">Gerente de Proyectos Senior</div>
+          <div class="vacante-card-meta"><span>📍 Monterrey, N.L.</span><span>🏢 Presencial</span></div>
+          <div class="vacante-card-footer"><span class="vacante-pill pill-abierta">Abierta</span><span class="vacante-count"><strong>8</strong> candidatos</span></div>
+        </div>
+        <div class="vacante-card" onclick="ESCALA.showVacanteDetailFn('Arquitecto BIM / VDC Manager')">
+          <div class="vacante-card-area">Sistemas</div>
+          <div class="vacante-card-title">Arquitecto BIM / VDC Manager</div>
+          <div class="vacante-card-meta"><span>📍 Ciudad de México</span><span>💻 Híbrido</span></div>
+          <div class="vacante-card-footer"><span class="vacante-pill pill-abierta">Abierta</span><span class="vacante-count"><strong>5</strong> candidatos</span></div>
+        </div>
+        <div class="vacante-card" onclick="ESCALA.showVacanteDetailFn('Controlador de Costos')">
+          <div class="vacante-card-area">Administración</div>
+          <div class="vacante-card-title">Controlador de Costos y Presupuestos</div>
+          <div class="vacante-card-meta"><span>📍 Cancún, Q.R.</span><span>🏢 Presencial</span></div>
+          <div class="vacante-card-footer"><span class="vacante-pill pill-proceso">En Proceso</span><span class="vacante-count"><strong>3</strong> candidatos</span></div>
+        </div>
+        <div class="vacante-card" onclick="ESCALA.showVacanteDetailFn('Residente de Obra')">
+          <div class="vacante-card-area">Proyectos</div>
+          <div class="vacante-card-title">Residente de Obra — Sector Industrial</div>
+          <div class="vacante-card-meta"><span>📍 Monterrey, N.L.</span><span>🏢 Presencial</span></div>
+          <div class="vacante-card-footer"><span class="vacante-pill pill-abierta">Abierta</span><span class="vacante-count"><strong>6</strong> candidatos</span></div>
+        </div>
+        <div class="vacante-card" onclick="ESCALA.showVacanteDetailFn('GP Turismo')">
+          <div class="vacante-card-area">Proyectos</div>
+          <div class="vacante-card-title">GP — Sector Turismo</div>
+          <div class="vacante-card-meta"><span>📍 Mérida, Yuc.</span><span>🏢 Presencial</span></div>
+          <div class="vacante-card-footer"><span class="vacante-pill pill-abierta">Abierta</span><span class="vacante-count"><strong>4</strong> candidatos</span></div>
+        </div>
+        <div class="vacante-card" onclick="ESCALA.showVacanteDetailFn('Practicante')">
+          <div class="vacante-card-area">Recursos Humanos</div>
+          <div class="vacante-card-title">Practicante Arq. / Ingeniería</div>
+          <div class="vacante-card-meta"><span>📍 Guadalajara, Jal.</span><span>🏢 Presencial</span></div>
+          <div class="vacante-card-footer"><span class="vacante-pill pill-proceso">En Proceso</span><span class="vacante-count"><strong>11</strong> candidatos</span></div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <div class="section-title" id="vacanteDetailTitle">Candidatos — Gerente de Proyectos Senior</div>
+          <div class="section-sub">Postulaciones recibidas para esta vacante</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <select class="filter-select" style="min-width:160px;">
+            <option>Todos los estatus</option>
+            <option>Recibido</option><option>En Revisión</option>
+            <option>Entrevista</option><option>En Proceso</option>
+            <option>Contratado</option><option>Descartado</option>
+          </select>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Candidato</th><th>Carrera</th><th>Exp.</th><th>Ciudad</th><th>Fecha</th><th>Estatus</th><th>Acciones</th></tr></thead>
+        <tbody>
+          <tr onclick="ESCALA.openCandidateFn('Ana Martínez','Gerente de Proyectos Senior','Proyectos','Monterrey, N.L.')">
+            <td><div class="name-cell">Ana Martínez</div><div class="email-cell">ana.martinez@gmail.com</div></td>
+            <td>Ing. Civil</td><td>8 años</td><td>Monterrey</td><td>Hoy</td>
+            <td><span class="status status-recibido">Recibido</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Ana Martínez','Gerente de Proyectos Senior','Proyectos','Monterrey, N.L.')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Roberto Díaz','Gerente de Proyectos Senior','Proyectos','CDMX')">
+            <td><div class="name-cell">Roberto Díaz</div><div class="email-cell">r.diaz@gmail.com</div></td>
+            <td>Arquitectura</td><td>10 años</td><td>CDMX</td><td>Ayer</td>
+            <td><span class="status status-entrevista">Entrevista</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Roberto Díaz','GP Senior','Proyectos','CDMX')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Fernanda López','GP Senior','Proyectos','Monterrey')">
+            <td><div class="name-cell">Fernanda López</div><div class="email-cell">flopez@outlook.com</div></td>
+            <td>Ing. Civil</td><td>6 años</td><td>Monterrey</td><td>Hace 3 días</td>
+            <td><span class="status status-proceso">En Proceso</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Fernanda López','GP Senior','Proyectos','Monterrey')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Jorge Salinas','GP Senior','Proyectos','Querétaro')">
+            <td><div class="name-cell">Jorge Salinas</div><div class="email-cell">jsalinas@gmail.com</div></td>
+            <td>Ing. Civil</td><td>12 años</td><td>Querétaro</td><td>Hace 5 días</td>
+            <td><span class="status status-descartado">Descartado</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">Ver perfil</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── POSTULACIONES ── -->
+    <div class="view" id="view-postulaciones">
+      <div class="filters-bar">
+        <input class="filter-input" type="text" placeholder="🔍  Buscar candidato...">
+        <select class="filter-select"><option>Todas las vacantes</option><option>GP Senior</option><option>BIM Manager</option><option>Costos</option></select>
+        <select class="filter-select"><option>Todos los estatus</option><option>Recibido</option><option>En Revisión</option><option>Entrevista</option><option>En Proceso</option><option>Contratado</option><option>Descartado</option><option>En Espera</option></select>
+        <select class="filter-select"><option>Todas las áreas</option><option>Proyectos</option><option>Administración</option><option>Recursos Humanos</option><option>OAP</option><option>Desarrollo de Negocios</option><option>Sistemas</option></select>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Candidato</th><th>Vacante</th><th>Área</th><th>Ciudad</th><th>Fecha</th><th>Estatus</th><th>Acciones</th></tr></thead>
+        <tbody>
+          <tr onclick="ESCALA.openCandidateFn('Ana Martínez','Gerente de Proyectos Senior','Proyectos','Monterrey, N.L.')">
+            <td><div class="name-cell">Ana Martínez</div><div class="email-cell">ana.martinez@gmail.com</div></td><td>GP Senior</td><td>Proyectos</td><td>Monterrey</td><td>Hoy</td><td><span class="status status-recibido">Recibido</span></td><td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Ana Martínez','GP Senior','Proyectos','Monterrey')">Ver</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Carlos Vega','Arquitecto BIM','Sistemas','CDMX')">
+            <td><div class="name-cell">Carlos Vega</div><div class="email-cell">cvega@outlook.com</div></td><td>BIM Manager</td><td>Sistemas</td><td>CDMX</td><td>Hoy</td><td><span class="status status-revision">En Revisión</span></td><td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Carlos Vega','BIM','Sistemas','CDMX')">Ver</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Sofía Reyes','Controlador de Costos','Administración','Cancún')">
+            <td><div class="name-cell">Sofía Reyes</div><div class="email-cell">s.reyes@gmail.com</div></td><td>Costos y Presupuestos</td><td>Administración</td><td>Cancún</td><td>Ayer</td><td><span class="status status-entrevista">Entrevista</span></td><td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Sofía Reyes','Costos','Administración','Cancún')">Ver</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Miguel Torres','Residente de Obra','Proyectos','Monterrey')">
+            <td><div class="name-cell">Miguel Torres</div><div class="email-cell">m.torres@hotmail.com</div></td><td>Residente de Obra</td><td>Proyectos</td><td>Monterrey</td><td>Ayer</td><td><span class="status status-proceso">En Proceso</span></td><td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Miguel Torres','Obra','Proyectos','Monterrey')">Ver</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Laura Peña','GP Turismo','Proyectos','Mérida')">
+            <td><div class="name-cell">Laura Peña</div><div class="email-cell">lpeña@gmail.com</div></td><td>GP Turismo</td><td>Proyectos</td><td>Mérida</td><td>Hace 2 días</td><td><span class="status status-espera">En Espera</span></td><td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Laura Peña','GP Turismo','Proyectos','Mérida')">Ver</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Roberto Díaz','GP Senior','Proyectos','CDMX')">
+            <td><div class="name-cell">Roberto Díaz</div><div class="email-cell">r.diaz@gmail.com</div></td><td>GP Senior</td><td>Proyectos</td><td>CDMX</td><td>Hace 3 días</td><td><span class="status status-entrevista">Entrevista</span></td><td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Roberto Díaz','GP Senior','Proyectos','CDMX')">Ver</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Fernanda López','GP Senior','Proyectos','Monterrey')">
+            <td><div class="name-cell">Fernanda López</div><div class="email-cell">flopez@outlook.com</div></td><td>GP Senior</td><td>Proyectos</td><td>Monterrey</td><td>Hace 3 días</td><td><span class="status status-proceso">En Proceso</span></td><td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Fernanda López','GP Senior','Proyectos','Monterrey')">Ver</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Jorge Salinas','GP Senior','Proyectos','Querétaro')">
+            <td><div class="name-cell">Jorge Salinas</div><div class="email-cell">jsalinas@gmail.com</div></td><td>GP Senior</td><td>Proyectos</td><td>Querétaro</td><td>Hace 5 días</td><td><span class="status status-descartado">Descartado</span></td><td><button class="action-btn" onclick="event.stopPropagation();">Ver</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pagination">
+        <button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><button class="page-btn">›</button>
+      </div>
+    </div>
+
+    <!-- ── BASE DE DATOS ── -->
+    <div class="view" id="view-basedatos">
+
+      <!-- HEADER -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <div>
+          <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--escala-navy);">Histórico de CVs</div>
+          <div style="font-size:12px;color:#aaa;margin-top:3px;">Todos los candidatos registrados en la base de datos — solo visible para RH</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-outline" onclick="ESCALA.exportExcelFn()">↓ Exportar Excel</button>
+        </div>
+      </div>
+
+      <!-- STATS ROW -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;">
+        <div style="background:white;border:1px solid var(--border-subtle);padding:18px 20px;border-top:3px solid var(--escala-orange);">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#aaa;margin-bottom:6px;">Total candidatos</div>
+          <div style="font-size:32px;font-weight:300;color:var(--escala-navy);">148</div>
+          <div style="font-size:11px;color:#bbb;margin-top:4px;">+12 este mes</div>
+        </div>
+        <div style="background:white;border:1px solid var(--border-subtle);padding:18px 20px;border-top:3px solid var(--brand-teal);">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#aaa;margin-bottom:6px;">CVs espontáneos</div>
+          <div style="font-size:32px;font-weight:300;color:var(--escala-navy);">47</div>
+          <div style="font-size:11px;color:#bbb;margin-top:4px;">Sin vacante asignada</div>
+        </div>
+        <div style="background:white;border:1px solid var(--border-subtle);padding:18px 20px;border-top:3px solid var(--brand-deep-blue);">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#aaa;margin-bottom:6px;">Contratados</div>
+          <div style="font-size:32px;font-weight:300;color:var(--escala-navy);">9</div>
+          <div style="font-size:11px;color:#bbb;margin-top:4px;">Histórico total</div>
+        </div>
+        <div style="background:white;border:1px solid var(--border-subtle);padding:18px 20px;border-top:3px solid #9B59B6;">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#aaa;margin-bottom:6px;">En espera</div>
+          <div style="font-size:32px;font-weight:300;color:var(--escala-navy);">31</div>
+          <div style="font-size:11px;color:#bbb;margin-top:4px;">Perfil de interés</div>
+        </div>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="filters-bar">
+        <input class="filter-input" type="text" placeholder="🔍  Buscar por nombre, correo, carrera...">
+        <select class="filter-select">
+          <option>Todas las ciudades</option>
+          <option>Monterrey</option><option>CDMX</option>
+          <option>Cancún</option><option>Guadalajara</option><option>Mérida</option>
+        </select>
+        <select class="filter-select">
+          <option>Todos los perfiles</option>
+          <option>Ing. Civil</option><option>Arquitectura</option>
+          <option>Administración</option>
+        </select>
+        <select class="filter-select">
+          <option>Cualquier experiencia</option>
+          <option>0–3 años</option><option>3–6 años</option><option>6+ años</option>
+        </select>
+        <select class="filter-select">
+          <option>Todos los estatus</option>
+          <option>Recibido</option><option>En Revisión</option>
+          <option>Entrevista</option><option>En Proceso</option>
+          <option>Contratado</option><option>Descartado</option><option>En Espera</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:12px;font-size:12.5px;color:#aaa;">
+        <strong style="color:var(--escala-navy);">148 personas</strong> en la base de datos · Histórico desde 2022
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Candidato</th>
+            <th>Carrera</th>
+            <th>Experiencia</th>
+            <th>Ciudad</th>
+            <th>Última postulación</th>
+            <th>Veces registrado</th>
+            <th>Último estatus</th>
+            <th>CV</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr onclick="ESCALA.openCandidateFn('Ana Martínez','GP Senior','Proyectos','Monterrey, N.L.')">
+            <td><div class="name-cell">Ana Martínez</div><div class="email-cell">ana.martinez@gmail.com</div></td>
+            <td>Ing. Civil</td><td>8 años</td><td>Monterrey</td><td>Hoy</td>
+            <td style="text-align:center;">1</td>
+            <td><span class="status status-recibido">Recibido</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">📄 Ver CV</button></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Ana Martínez','GP Senior','Proyectos','Monterrey')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Carlos Vega','BIM','Proyectos','CDMX')">
+            <td><div class="name-cell">Carlos Vega</div><div class="email-cell">cvega@outlook.com</div></td>
+            <td>Arquitectura</td><td>5 años</td><td>CDMX</td><td>Hoy</td>
+            <td style="text-align:center;">1</td>
+            <td><span class="status status-revision">En Revisión</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">📄 Ver CV</button></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Carlos Vega','BIM','Proyectos','CDMX')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Sofía Reyes','Costos','Administración','Cancún')">
+            <td><div class="name-cell">Sofía Reyes</div><div class="email-cell">s.reyes@gmail.com</div></td>
+            <td>Adm. Empresas</td><td>7 años</td><td>Cancún</td><td>Ayer</td>
+            <td style="text-align:center;">2</td>
+            <td><span class="status status-entrevista">Entrevista</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">📄 Ver CV</button></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Sofía Reyes','Costos','Administración','Cancún')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Miguel Torres','Obra','Proyectos','Monterrey')">
+            <td><div class="name-cell">Miguel Torres</div><div class="email-cell">m.torres@hotmail.com</div></td>
+            <td>Ing. Civil</td><td>4 años</td><td>Monterrey</td><td>Ayer</td>
+            <td style="text-align:center;">1</td>
+            <td><span class="status status-proceso">En Proceso</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">📄 Ver CV</button></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Miguel Torres','Obra','Proyectos','Monterrey')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Roberto Díaz','GP Senior','Proyectos','CDMX')">
+            <td><div class="name-cell">Roberto Díaz</div><div class="email-cell">r.diaz@gmail.com</div></td>
+            <td>Arquitectura</td><td>10 años</td><td>CDMX</td><td>Hace 3 días</td>
+            <td style="text-align:center;">3</td>
+            <td><span class="status status-entrevista">Entrevista</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">📄 Ver CV</button></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Roberto Díaz','GP Senior','Proyectos','CDMX')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Fernanda López','GP Senior','Proyectos','Monterrey')">
+            <td><div class="name-cell">Fernanda López</div><div class="email-cell">flopez@outlook.com</div></td>
+            <td>Ing. Civil</td><td>6 años</td><td>Monterrey</td><td>Hace 3 días</td>
+            <td style="text-align:center;">1</td>
+            <td><span class="status status-proceso">En Proceso</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">📄 Ver CV</button></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Fernanda López','GP Senior','Proyectos','Monterrey')">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Jorge Salinas','GP Senior','Proyectos','Querétaro')">
+            <td><div class="name-cell">Jorge Salinas</div><div class="email-cell">jsalinas@gmail.com</div></td>
+            <td>Ing. Civil</td><td>12 años</td><td>Querétaro</td><td>Hace 5 días</td>
+            <td style="text-align:center;">2</td>
+            <td><span class="status status-descartado">Descartado</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">📄 Ver CV</button></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">Ver perfil</button></td>
+          </tr>
+          <tr onclick="ESCALA.openCandidateFn('Laura Peña','GP Turismo','Proyectos','Mérida')">
+            <td><div class="name-cell">Laura Peña</div><div class="email-cell">lpeña@gmail.com</div></td>
+            <td>Ing. Civil</td><td>9 años</td><td>Mérida</td><td>Hace 1 sem.</td>
+            <td style="text-align:center;">1</td>
+            <td><span class="status status-espera">En Espera</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">📄 Ver CV</button></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();ESCALA.openCandidateFn('Laura Peña','GP Turismo','Proyectos','Mérida')">Ver perfil</button></td>
+          </tr>
+          <tr>
+            <td><div class="name-cell">Patricia Morales</div><div class="email-cell">pmorales@gmail.com</div></td>
+            <td>Adm. Empresas</td><td>3 años</td><td>Monterrey</td><td>Hace 2 sem.</td>
+            <td style="text-align:center;">1</td>
+            <td><span class="status status-espera">En Espera</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">📄 Ver CV</button></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">Ver perfil</button></td>
+          </tr>
+          <tr>
+            <td><div class="name-cell">Andrés Castillo</div><div class="email-cell">acastillo@outlook.com</div></td>
+            <td>Ing. Civil</td><td>15 años</td><td>Guadalajara</td><td>Hace 1 mes</td>
+            <td style="text-align:center;">1</td>
+            <td><span class="status status-descartado">Descartado</span></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">📄 Ver CV</button></td>
+            <td><button class="action-btn" onclick="event.stopPropagation();">Ver perfil</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">…</button>
+        <button class="page-btn">15</button>
+        <button class="page-btn">›</button>
+      </div>
+
+    </div>
+    <!-- ── REPORTES ── -->
+    <div class="view" id="view-reportes">
+      <div class="stats-grid">
+        <div class="stat-card orange"><div class="stat-label">Tiempo prom. contratación</div><div class="stat-num">28</div><div class="stat-sub">días promedio</div><div class="stat-icon">⏱</div></div>
+        <div class="stat-card teal"><div class="stat-label">Fuente principal</div><div class="stat-num" style="font-size:22px;padding-top:4px;">LinkedIn</div><div class="stat-sub">42% de candidatos</div><div class="stat-icon">🔗</div></div>
+        <div class="stat-card blue"><div class="stat-label">Tasa de conversión</div><div class="stat-num">6%</div><div class="stat-sub">Postulación → Contratado</div><div class="stat-icon">📊</div></div>
+        <div class="stat-card gray"><div class="stat-label">CVs recibidos (2026)</div><div class="stat-num">148</div><div class="stat-sub">Desde enero</div><div class="stat-icon">📄</div></div>
+      </div>
+      <div class="section-header"><div><div class="section-title">Candidatos por área</div><div class="section-sub">Distribución de postulaciones</div></div><button class="btn-outline">↓ Exportar PDF</button></div>
+      <table class="data-table">
+        <thead><tr><th>Área</th><th>Postulaciones</th><th>En proceso</th><th>Contratados</th><th>Descartados</th></tr></thead>
+        <tbody>
+          <tr><td class="name-cell">Proyectos</td><td>68</td><td>12</td><td>5</td><td>28</td></tr>
+          <tr><td class="name-cell">Administración</td><td>22</td><td>4</td><td>2</td><td>9</td></tr>
+          <tr><td class="name-cell">Sistemas</td><td>18</td><td>3</td><td>1</td><td>7</td></tr>
+          <tr><td class="name-cell">Recursos Humanos</td><td>14</td><td>2</td><td>1</td><td>6</td></tr>
+          <tr><td class="name-cell">Desarrollo de Negocios</td><td>12</td><td>1</td><td>0</td><td>5</td></tr>
+          <tr><td class="name-cell">Of. Adm. de Proyectos</td><td>14</td><td>1</td><td>0</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- MODAL NUEVA VACANTE -->
+<div class="modal-overlay" id="vacanteModal" onclick="if(event.target===this)ESCALA.closeVacanteModalFn()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <button class="modal-close" onclick="ESCALA.closeVacanteModalFn()">✕</button>
+      <div class="modal-eyebrow">Gestión de Vacantes</div>
+      <h2>Nueva Vacante</h2>
+    </div>
+    <div class="modal-body">
+      <div class="form-section-title">Información de la vacante</div>
+      <div class="form-field"><label>Título del puesto <span class="req">*</span></label><input class="form-input" type="text" placeholder="Ej. Gerente de Proyectos Senior"></div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Grupo / área <span class="req">*</span></label>
+          <select class="form-select" id="rh-sel-grupo" onchange="ESCALA.rhFiltrarPuestosFn(this.value)">
+            <option value="">Selecciona un grupo</option>
+            <option value="operacion">Operación</option>
+            <option value="administracion">Administración</option>
+            <option value="rh">Recursos Humanos</option>
+            <option value="oap">Oficina de Administración de Proyectos</option>
+            <option value="negocios">Desarrollo de Negocios</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Ciudad <span class="req">*</span></label>
+          <select class="form-select">
+            <option>Monterrey, N.L.</option><option>Ciudad de México</option>
+            <option>Guadalajara</option><option>Cancún</option><option>Mérida</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Puesto <span class="req">*</span></label>
+        <select class="form-select" id="rh-sel-puesto" name="titulo">
+          <option value="">Selecciona primero un grupo</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Modalidad</label>
+          <select class="form-select"><option>Presencial</option><option>Híbrido</option><option>Remoto</option></select>
+        </div>
+        <div class="form-field">
+          <label>Nivel</label>
+          <select class="form-select"><option>Junior</option><option>Semi-senior</option><option>Senior</option><option>Director</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Responsable (líder de área)</label>
+          <input class="form-input" type="text" placeholder="Nombre del líder de área">
+        </div>
+        <div class="form-field">
+          <label>Fecha límite</label>
+          <input class="form-input" type="date">
+        </div>
+      </div>
+      <div class="form-section-title">Descripción</div>
+      <div class="form-field"><label>Descripción del puesto</label><textarea class="form-input" style="min-height:100px;" placeholder="Responsabilidades, perfil requerido, requisitos..."></textarea></div>
+      <div class="form-field"><label>Skills / Herramientas requeridas</label><input class="form-input" type="text" placeholder="Ej. Revit, MS Project, Neodata..."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="ESCALA.closeVacanteModalFn()">Cancelar</button>
+      <button class="btn-primary" style="border-radius:999px;" onclick="ESCALA.closeVacanteModalFn()">✓ Publicar Vacante</button>
+    </div>
+  </div>
+</div>
+
+<!-- CANDIDATE DETAIL PANEL -->
+<div class="detail-overlay" id="detailOverlay" onclick="ESCALA.closeCandidateFn()"></div>
+<div class="detail-panel" id="detailPanel">
+  <div class="detail-header">
+    <button class="detail-close" onclick="ESCALA.closeCandidateFn()">✕</button>
+    <div style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--escala-orange);font-weight:600;margin-bottom:8px;">Perfil del Candidato</div>
+    <div class="detail-name" id="dpName">Ana Martínez</div>
+    <div class="detail-meta-row">
+      <span class="detail-meta-item" id="dpVacante">GP Senior</span>
+      <span class="detail-meta-item">·</span>
+      <span class="detail-meta-item" id="dpCiudad">Monterrey, N.L.</span>
+    </div>
+  </div>
+  <div class="detail-body">
+
+    <div class="detail-section-title">Datos de contacto</div>
+    <div class="detail-info-grid">
+      <div class="detail-info-item"><div class="detail-info-label">Correo</div><div class="detail-info-value">ana.martinez@gmail.com</div></div>
+      <div class="detail-info-item"><div class="detail-info-label">Teléfono</div><div class="detail-info-value">+52 81 3344 5566</div></div>
+      <div class="detail-info-item"><div class="detail-info-label">LinkedIn</div><div class="detail-info-value" style="color:var(--escala-orange);">linkedin.com/in/ana-mtz</div></div>
+      <div class="detail-info-item"><div class="detail-info-label">Disponibilidad</div><div class="detail-info-value">Inmediata</div></div>
+    </div>
+
+    <div class="detail-section-title">Perfil profesional</div>
+    <div class="detail-info-grid">
+      <div class="detail-info-item"><div class="detail-info-label">Carrera</div><div class="detail-info-value">Ingeniería Civil</div></div>
+      <div class="detail-info-item"><div class="detail-info-label">Experiencia</div><div class="detail-info-value">8 años</div></div>
+      <div class="detail-info-item"><div class="detail-info-label">Empresa actual</div><div class="detail-info-value">Constructora Noreste</div></div>
+      <div class="detail-info-item"><div class="detail-info-label">Último puesto</div><div class="detail-info-value">Gerente de Obra</div></div>
+    </div>
+    <div style="margin-top:8px;">
+      <div class="detail-info-label" style="margin-bottom:6px;">Software y herramientas</div>
+      <span class="tag skill">Revit</span><span class="tag skill">MS Project</span><span class="tag skill">Navisworks</span><span class="tag skill">AutoCAD</span><span class="tag">Office 365</span>
+    </div>
+    <div style="margin-top:10px;">
+      <div class="detail-info-label" style="margin-bottom:6px;">Idiomas</div>
+      <span class="tag">Español 100%</span><span class="tag">Inglés 75%</span>
+    </div>
+
+    <div class="detail-section-title">Documentos</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-outline" style="font-size:12px;">📄 Ver CV</button>
+      <button class="btn-outline" style="font-size:12px;">📁 Ver portafolio</button>
+    </div>
+
+    <div class="detail-section-title">Cambiar estatus</div>
+    <div class="status-select-row">
+      <button class="status-btn" onclick="ESCALA.selectStatusFn(this)">Recibido</button>
+      <button class="status-btn" onclick="ESCALA.selectStatusFn(this)">En Revisión</button>
+      <button class="status-btn selected" onclick="ESCALA.selectStatusFn(this)">Entrevista</button>
+      <button class="status-btn" onclick="ESCALA.selectStatusFn(this)">En Proceso</button>
+      <button class="status-btn" onclick="ESCALA.selectStatusFn(this)">Contratado</button>
+      <button class="status-btn" onclick="ESCALA.selectStatusFn(this)">Descartado</button>
+      <button class="status-btn" onclick="ESCALA.selectStatusFn(this)">En Espera</button>
+    </div>
+    <div class="note-box" style="margin-top:10px;">
+      <input class="note-input" type="text" placeholder="Agregar nota o motivo del cambio...">
+      <button class="btn-note" onclick="ESCALA.addNoteFn()">+ Nota</button>
+    </div>
+
+    <div class="detail-section-title">Historial y trazabilidad</div>
+    <div class="timeline" id="candidateTimeline">
+      <div class="timeline-item">
+        <div class="timeline-dot orange">📥</div>
+        <div class="timeline-content">
+          <div class="timeline-action">Postulación recibida</div>
+          <div class="timeline-meta">Hoy 09:14 · Sistema</div>
+          <div class="timeline-note">CV y portafolio adjuntos. Fuente: sitio web ESCALA.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot teal">👁</div>
+        <div class="timeline-content">
+          <div class="timeline-action">Perfil revisado</div>
+          <div class="timeline-meta">Hoy 10:30 · Saida R. (RH)</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot orange">📅</div>
+        <div class="timeline-content">
+          <div class="timeline-action">Estatus → Entrevista</div>
+          <div class="timeline-meta">Hoy 11:00 · Saida R. (RH)</div>
+          <div class="timeline-note">Perfil muy sólido. Agenda entrevista con líder de área para el jueves.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  const titles = { dashboard:'Dashboard', vacantes:'Vacantes', postulaciones:'Postulaciones', basedatos:'Base de Datos', reportes:'Reportes' };
+  document.getElementById('topbarTitle').textContent = titles[id] || id;
+}
+function showVacanteDetail(title) {
+  document.querySelectorAll('.vacante-card').forEach(c => c.classList.remove('active-card'));
+  event.currentTarget.classList.add('active-card');
+  document.getElementById('vacanteDetailTitle').textContent = 'Candidatos — ' + title;
+}
+function openNewVacante() {
+  document.getElementById('vacanteModal').classList.add('open');
+}
+function closeVacanteModal() {
+  document.getElementById('vacanteModal').classList.remove('open');
+}
+function ESCALA.openCandidateFn(name, vacante, area, ciudad) {
+  document.getElementById('dpName').textContent = name;
+  document.getElementById('dpVacante').textContent = vacante;
+  document.getElementById('dpCiudad').textContent = ciudad;
+  document.getElementById('detailOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('detailPanel').classList.add('open'), 10);
+  document.body.style.overflow = 'hidden';
+}
+function closeCandidate() {
+  document.getElementById('detailPanel').classList.remove('open');
+  setTimeout(() => document.getElementById('detailOverlay').classList.remove('open'), 300);
+  document.body.style.overflow = '';
+}
+function selectStatus(btn) {
+  document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+function addNote() {
+  const input = document.querySelector('.note-input');
+  const text = input.value.trim();
+  if (!text) return;
+  const now = new Date();
+  const time = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+  const tl = document.getElementById('candidateTimeline');
+  const item = document.createElement('div');
+  item.className = 'timeline-item';
+  item.innerHTML = `<div class="timeline-dot orange">📝</div><div class="timeline-content"><div class="timeline-action">Nota agregada</div><div class="timeline-meta">Hoy ${time} · Saida R. (RH)</div><div class="timeline-note">${text}</div></div>`;
+  tl.appendChild(item);
+  input.value = '';
+}
+function exportExcel() { alert('Exportando lista de candidatos a Excel...'); }
+
+const RH_PUESTOS = {
+  operacion: ['Director de Proyecto','Gerente de Proyecto','Coordinador Jr. CSA','Coordinador Sr. CSA','Coordinador Jr. MEP','Coordinador Sr. MEP','Coordinador Mr. MEP','Control Documental','Gerente BIM','Coordinador BIM','Gerente Lean','Coordinador Lean'],
+  administracion: ['Gerente Administrativo','Analista Administrativo','Contador','Tesorero','Auxiliar Administrativo'],
+  rh: ['Gerente de Recursos Humanos','Analista de Reclutamiento','Analista de Nómina','Coordinador de Talento','Practicante RH'],
+  oap: ['Director OAP','Gerente OAP','Analista OAP','Coordinador OAP'],
+  negocios: ['Director Comercial','Gerente de Desarrollo de Negocios','Analista Comercial','Ejecutivo de Cuentas'],
+  sistemas: ['Gerente de Sistemas','Desarrollador Full Stack','Soporte TI','Analista de Datos','Administrador de Infraestructura'],
+};
+function rhFiltrarPuestos(grupo) {
+  const sel = document.getElementById('rh-sel-puesto');
+  sel.innerHTML = '<option value="">Selecciona un puesto</option>';
+  if (!grupo || !RH_PUESTOS[grupo]) return;
+  RH_PUESTOS[grupo].forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = opt.textContent = p;
+    sel.appendChild(opt);
+  });
+}
+
+</script>
+
+</div>
+
+<div class="app-view" id="view-candidato">
+
+
+<nav>
+  <img src="wordmark-black.png" alt="ESCALA" style="height:20px;display:block;">
+  <div class="nav-user">
+    <div class="nav-avatar">AM</div>
+    <span class="nav-username">Ana Martínez</span>
+  </div>
+</nav>
+
+<div class="hero-bar">
+  <div class="hero-eyebrow">Mi área de candidato</div>
+  <div class="hero-name">¡Hola, Ana!</div>
+  <div class="hero-sub">Aquí puedes consultar el estatus de tu(s) postulación(es) y tu información registrada en ESCALA®.</div>
+</div>
+
+<div class="container">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" onclick="ESCALA.showTabFn('postulaciones',this)">Mis postulaciones</div>
+    <div class="tab" onclick="ESCALA.showTabFn('perfil',this)">Mi perfil</div>
+    <div class="tab" onclick="ESCALA.showTabFn('documentos',this)">Mis documentos</div>
+  </div>
+
+  <!-- TAB: POSTULACIONES -->
+  <div class="tab-content active" id="tab-postulaciones">
+
+    <!-- POSTULATION CARD ACTIVE -->
+    <div class="postulation-card pc-entrevista">
+      <div class="pc-top">
+        <div>
+          <div class="pc-area">Proyectos</div>
+          <div class="pc-title">Gerente de Proyectos Senior</div>
+          <div class="pc-meta"><span>📍 Monterrey, N.L.</span><span>🏢 Presencial</span></div>
+        </div>
+        <span class="status-badge sb-entrevista">Entrevista</span>
+      </div>
+
+      <!-- PIPELINE -->
+      <div class="pipeline">
+        <div class="pipeline-step"><div class="pipeline-dot done">✓</div><div class="pipeline-label done">Recibido</div></div>
+        <div class="pipeline-line done"></div>
+        <div class="pipeline-step"><div class="pipeline-dot done">✓</div><div class="pipeline-label done">Revisión</div></div>
+        <div class="pipeline-line done"></div>
+        <div class="pipeline-step"><div class="pipeline-dot current">📅</div><div class="pipeline-label current">Entrevista</div></div>
+        <div class="pipeline-line"></div>
+        <div class="pipeline-step"><div class="pipeline-dot">⚡</div><div class="pipeline-label">En Proceso</div></div>
+        <div class="pipeline-line"></div>
+        <div class="pipeline-step"><div class="pipeline-dot">🎯</div><div class="pipeline-label">Decisión</div></div>
+      </div>
+
+      <!-- NEXT STEP -->
+      <div class="next-card">
+        <h3>Próximo paso: Entrevista agendada</h3>
+        <p>El equipo de ESCALA® te contactará para confirmar fecha y hora de tu entrevista con el líder de área. Por favor, mantén disponible tu correo y WhatsApp registrados.</p>
+      </div>
+
+      <!-- TIMELINE -->
+      <div style="margin-top:20px;">
+        <div class="section-title">Historial de tu postulación</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot done">📥</div>
+            <div><div class="tl-action">Postulación recibida</div><div class="tl-meta">Hoy 09:14 · ESCALA® Talento</div><div class="tl-msg">¡Gracias por postularte! Hemos recibido tu CV y documentos. Nuestro equipo los revisará en los próximos días.</div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot done">👁</div>
+            <div><div class="tl-action">Tu perfil fue revisado</div><div class="tl-meta">Hoy 10:30 · ESCALA® Talento</div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot active">📅</div>
+            <div><div class="tl-action">Avanzas a etapa de entrevista</div><div class="tl-meta">Hoy 11:00 · ESCALA® Talento</div><div class="tl-msg">¡Buenas noticias! Tu perfil fue seleccionado para continuar el proceso. Pronto recibirás más información sobre tu entrevista.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-footer"><span class="pc-date">Postulación enviada: Hoy, 09:14 am</span></div>
+    </div>
+
+    <!-- SECOND CARD (older, in espera) -->
+    <div class="postulation-card pc-espera">
+      <div class="pc-top">
+        <div>
+          <div class="pc-area">Proyectos</div>
+          <div class="pc-title">Residente de Obra — Sector Industrial</div>
+          <div class="pc-meta"><span>📍 Monterrey, N.L.</span><span>🏢 Presencial</span></div>
+        </div>
+        <span class="status-badge sb-espera">En Espera</span>
+      </div>
+      <div style="font-size:13px;color:#888;line-height:1.65;margin-top:4px;">Tu perfil nos pareció interesante pero en este momento no tenemos una vacante activa que coincida exactamente. Te mantenemos en nuestra base de datos y te contactaremos cuando surja una oportunidad.</div>
+      <div class="pc-footer"><span class="pc-date">Postulación enviada: 10 enero 2026</span></div>
+    </div>
+
+  </div>
+
+  <!-- TAB: PERFIL -->
+  <div class="tab-content" id="tab-perfil">
+    <div class="section-title">Información personal</div>
+    <div class="info-grid">
+      <div class="info-item"><div class="info-label">Nombre completo</div><div class="info-value">Ana Lucía Martínez Garza</div></div>
+      <div class="info-item"><div class="info-label">Correo electrónico</div><div class="info-value">ana.martinez@gmail.com</div></div>
+      <div class="info-item"><div class="info-label">Teléfono / WhatsApp</div><div class="info-value">+52 81 3344 5566</div></div>
+      <div class="info-item"><div class="info-label">Ciudad de residencia</div><div class="info-value">Monterrey, N.L.</div></div>
+      <div class="info-item"><div class="info-label">LinkedIn</div><div class="info-value" style="color:var(--escala-orange);">linkedin.com/in/ana-mtz</div></div>
+      <div class="info-item"><div class="info-label">Disponibilidad</div><div class="info-value">Inmediata</div></div>
+    </div>
+    <div class="section-title">Perfil profesional</div>
+    <div class="info-grid">
+      <div class="info-item"><div class="info-label">Carrera</div><div class="info-value">Ingeniería Civil</div></div>
+      <div class="info-item"><div class="info-label">Años de experiencia</div><div class="info-value">8 años</div></div>
+      <div class="info-item"><div class="info-label">Empresa actual</div><div class="info-value">Constructora Noreste</div></div>
+      <div class="info-item"><div class="info-label">Puesto actual</div><div class="info-value">Gerente de Obra</div></div>
+      <div class="info-item"><div class="info-label">Grado de estudios</div><div class="info-value">Licenciatura — Titulada</div></div>
+      <div class="info-item"><div class="info-label">Institución</div><div class="info-value">UANL</div></div>
+    </div>
+    <div style="margin-bottom:20px;">
+      <div class="info-label" style="margin-bottom:8px;">Software y herramientas</div>
+      <span class="tag skill">Revit</span><span class="tag skill">MS Project</span><span class="tag skill">Navisworks</span><span class="tag skill">AutoCAD</span><span class="tag">Office 365</span><span class="tag">Excel Avanzado</span>
+    </div>
+    <div style="margin-bottom:20px;">
+      <div class="info-label" style="margin-bottom:8px;">Idiomas</div>
+      <span class="tag">Español — 100%</span><span class="tag">Inglés — 75%</span>
+    </div>
+    <div style="margin-bottom:20px;">
+      <div class="info-label" style="margin-bottom:8px;">Sectores de experiencia</div>
+      <span class="tag">Industrial / Manufactura</span><span class="tag">Usos Mixtos</span><span class="tag">Infraestructura</span>
+    </div>
+    <div style="margin-top:8px;">
+      <button style="background:none;border:1.5px solid var(--border-subtle);padding:9px 20px;font-family:var(--font);font-size:13px;cursor:pointer;color:var(--fg-1);transition:all .2s;" onmouseover="this.style.borderColor='var(--escala-orange)'" onmouseout="this.style.borderColor='var(--border-subtle)'">✏ Solicitar actualización de datos</button>
+    </div>
+  </div>
+
+  <!-- TAB: DOCUMENTOS -->
+  <div class="tab-content" id="tab-documentos">
+    <div class="section-title">Documentos registrados</div>
+    <div class="doc-row">
+      <div class="doc-name"> <div><div style="font-weight:500;">Currículum Vitae</div><div style="font-size:11.5px;color:#bbb;">CV_AnaMartinez_2026.pdf · 1.2 MB</div></div></div>
+      <div style="display:flex;align-items:center;gap:14px;"><span class="doc-date">Subido hoy</span><button class="btn-link">Ver</button></div>
+    </div>
+    <div class="doc-row">
+      <div class="doc-name"> <div><div style="font-weight:500;">Portafolio de proyectos</div><div style="font-size:11.5px;color:#bbb;">Portafolio_Ana_2026.pdf · 4.8 MB</div></div></div>
+      <div style="display:flex;align-items:center;gap:14px;"><span class="doc-date">Subido hoy</span><button class="btn-link">Ver</button></div>
+    </div>
+    <div style="margin-top:20px;padding:20px;background:var(--gray-25);border:1.5px dashed var(--border-subtle);text-align:center;">
+      <div style="font-size:22px;margin-bottom:8px;"></div>
+      <div style="font-size:13.5px;color:#888;margin-bottom:4px;">¿Quieres actualizar algún documento?</div>
+      <div style="font-size:12px;color:#bbb;">Escríbenos a <span style="color:var(--escala-orange);">talento@escala.com.mx</span> y te ayudamos.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <img src="wordmark-white.png" alt="ESCALA" style="height:18px;display:block;margin:0 auto 8px;"><p>escala.com.mx · talento@escala.com.mx · +52 81 1804 8289</p>
+</footer>
+
+<script>
+function showTab(id, el) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+
+</div>
+
+<script>
+
+var ESCALA = (function() {
+
+  /* ── VIEW ROUTER ── */
+  function show(id) {
+    document.querySelectorAll('.app-view').forEach(function(v){ v.classList.remove('active'); });
+    var el = document.getElementById(id);
+    if (el) { el.classList.add('active'); window.scrollTo(0,0); document.body.style.overflow=''; }
+  }
+
+  function goToLanding()   { show('view-landing'); }
+  function goToVacantes()  { show('view-bolsa'); }
+  function goToEnviarCV()  { show('view-bolsa'); setTimeout(function(){ openModalFn('spontaneous'); }, 150); }
+  function goToRHLogin()   { show('view-rh-login'); }
+  function goToRHPanel()   { show('view-rh'); }
+  function goToCandidato() { show('view-candidato'); }
+
+  /* ── RH LOGIN ── */
+  var RH_USERS = [
+    { correo:'admin@escala.com.mx',   pass:'Escala2026!', rol:'admin', nombre:'Admin ESCALA' },
+    { correo:'rh@escala.com.mx',      pass:'RH2026!',     rol:'rh',    nombre:'Equipo RH'    },
+    { correo:'ehuerta@escala.com.mx', pass:'12345',       rol:'rh',    nombre:'E. Huerta'    }
+  ];
+  function doLoginFn() {
+    var email = (document.getElementById('loginEmail').value||'').trim().toLowerCase();
+    var pass  = document.getElementById('loginPass').value || '';
+    var err   = document.getElementById('loginError');
+    var user  = null;
+    for (var i=0; i<RH_USERS.length; i++) {
+      if (RH_USERS[i].correo === email && RH_USERS[i].pass === pass) { user = RH_USERS[i]; break; }
+    }
+    if (user) {
+      err.textContent = '';
+      goToRHPanel();
+      var nameEl   = document.querySelector('.sidebar-user-name');
+      var roleEl   = document.querySelector('.sidebar-user-role');
+      var avatarEl = document.querySelector('.sidebar-avatar');
+      if (nameEl)   nameEl.textContent   = user.nombre;
+      if (roleEl)   roleEl.textContent   = user.rol === 'admin' ? 'Administrador' : 'RH / Talento';
+      if (avatarEl) avatarEl.textContent = user.nombre.split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
+    } else {
+      err.textContent = 'Correo o contraseña incorrectos.';
+    }
+  }
+
+  /* ── RH PANEL ── */
+  function showViewFn(id) {
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+    document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
+    var el = document.getElementById('view-'+id);
+    if (el) el.classList.add('active');
+    try { if (event && event.currentTarget) event.currentTarget.classList.add('active'); } catch(e){}
+    var titles = {vacantes:'Vacantes',postulaciones:'Postulaciones',basedatos:'Histórico de CVs',reportes:'Reportes'};
+    var t = document.getElementById('topbarTitle');
+    if (t) t.textContent = titles[id] || id;
+  }
+  function showVacanteDetailFn(title) {
+    document.querySelectorAll('.vacante-card').forEach(function(c){ c.classList.remove('active-card'); });
+    try { event.currentTarget.classList.add('active-card'); } catch(e){}
+    var el = document.getElementById('vacanteDetailTitle');
+    if (el) el.textContent = 'Candidatos — ' + title;
+  }
+  function openNewVacanteFn() {
+    var m = document.getElementById('vacanteModal');
+    if (m) m.classList.add('open');
+  }
+  function closeVacanteModalFn() {
+    var m = document.getElementById('vacanteModal');
+    if (m) m.classList.remove('open');
+  }
+  function openCandidateFn(name, vacante, area, ciudad) {
+    var n=document.getElementById('dpName'), v=document.getElementById('dpVacante'), c=document.getElementById('dpCiudad');
+    if(n) n.textContent=name; if(v) v.textContent=vacante; if(c) c.textContent=ciudad;
+    var ov=document.getElementById('detailOverlay'), dp=document.getElementById('detailPanel');
+    if(ov) ov.classList.add('open');
+    if(dp) setTimeout(function(){ dp.classList.add('open'); }, 10);
+    document.body.style.overflow='hidden';
+  }
+  function closeCandidateFn() {
+    var dp=document.getElementById('detailPanel'), ov=document.getElementById('detailOverlay');
+    if(dp) dp.classList.remove('open');
+    if(ov) setTimeout(function(){ ov.classList.remove('open'); }, 300);
+    document.body.style.overflow='';
+  }
+  function selectStatusFn(btn) {
+    document.querySelectorAll('.status-btn').forEach(function(b){ b.classList.remove('selected'); });
+    btn.classList.add('selected');
+  }
+  function addNoteFn() {
+    var input=document.querySelector('.note-input');
+    if(!input||!input.value.trim()) return;
+    var now=new Date(), time=now.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+    var tl=document.getElementById('candidateTimeline');
+    var item=document.createElement('div'); item.className='timeline-item';
+    item.innerHTML='<div class="timeline-dot orange">📝</div><div class="timeline-content"><div class="timeline-action">Nota agregada</div><div class="timeline-meta">Hoy '+time+' · RH</div><div class="timeline-note">'+input.value+'</div></div>';
+    if(tl) tl.appendChild(item);
+    input.value='';
+  }
+  function exportExcelFn() { alert('Exportando lista de candidatos a Excel...'); }
+
+  /* ── BOLSA: DETAIL PANEL ── */
+  function openDetailFn(title,loc,area,lvl,type) {
+    var t=document.getElementById('dpTitle'), m=document.getElementById('dpMeta'), b=document.getElementById('dpBadges');
+    if(t) t.textContent=title;
+    if(m) m.textContent=loc+' · '+type;
+    if(b) b.innerHTML='<span class="badge" style="border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5);background:transparent;font-size:9px;">'+area+'</span>';
+    var ov=document.getElementById('dpOverlay'), dp=document.getElementById('dp');
+    if(ov) ov.classList.add('open');
+    if(dp) setTimeout(function(){ dp.classList.add('open'); }, 10);
+    document.body.style.overflow='hidden';
+  }
+  function closeDetailFn() {
+    var dp=document.getElementById('dp'), ov=document.getElementById('dpOverlay');
+    if(dp) dp.classList.remove('open');
+    if(ov) setTimeout(function(){ ov.classList.remove('open'); }, 260);
+    document.body.style.overflow='';
+  }
+
+  /* ── BOLSA: MODAL ── */
+  var curStep=1;
+  function openModalFn(job) {
+    var t=document.getElementById('mJobTitle'), m=document.getElementById('mJobMeta');
+    if(job!=='spontaneous'&&job!=='dp'&&t) t.textContent=job;
+    if(job==='spontaneous'&&t){ t.textContent='CV'; if(m) m.textContent=''; }
+    var mf=document.getElementById('modalForm'), ms=document.getElementById('mSuccess');
+    if(mf) mf.style.display='block';
+    if(ms) ms.style.display='none';
+    goStepFn(1);
+    var ov=document.getElementById('modalOverlay');
+    if(ov) ov.classList.add('open');
+    document.body.style.overflow='hidden';
+    closeDetailFn();
+  }
+  function closeModalFn() {
+    var ov=document.getElementById('modalOverlay');
+    if(ov) ov.classList.remove('open');
+    document.body.style.overflow='';
+  }
+  function goStepFn(n) {
+    [1,2,3,4].forEach(function(i){
+      var p=document.getElementById('mp-'+i); if(p) p.classList.toggle('active',i===n);
+      var t=document.getElementById('stab-'+i); if(!t) return;
+      t.classList.remove('active','done');
+      if(i<n) t.classList.add('done'); else if(i===n) t.classList.add('active');
+    });
+    curStep=n;
+    var pf=document.getElementById('mProg');
+    if(pf) pf.style.width=[25,50,75,100][n-1]+'%';
+    var modal=document.querySelector('.modal');
+    if(modal) modal.scrollTop=0;
+  }
+  function handleUploadFn(type,input) {
+    if(input.files[0]&&type==='cv'){
+      var fn=document.getElementById('cvName'), ok=document.getElementById('cvOk');
+      if(fn) fn.textContent=input.files[0].name;
+      if(ok) ok.style.display='flex';
+    }
+  }
+  function submitFormFn() {
+    var mf=document.getElementById('modalForm'), ms=document.getElementById('mSuccess');
+    if(mf) mf.style.display='none';
+    if(ms) ms.style.display='block';
+  }
+  var lc=2;
+  function updatePctFn(sl,id){ var el=document.getElementById(id); if(el) el.textContent=sl.value+'%'; }
+  function addLangFn(){
+    var id=lc++; var pid='lp'+id;
+    var d=document.createElement('div'); d.className='lang-row';
+    d.innerHTML='<input class="f-input" type="text" placeholder="Idioma" style="height:32px;font-size:13px;"><input type="range" class="lang-slider" min="0" max="100" value="50" oninput="ESCALA.updatePctFn(this,\''+pid+'\')"><span class="lang-pct" id="'+pid+'">50%</span>';
+    var el=document.getElementById('extraLangs'); if(el) el.appendChild(d);
+  }
+  function toggleSwFn(label){ label.classList.toggle('selected'); var cb=label.querySelector('input'); if(cb) cb.checked=label.classList.contains('selected'); }
+  function selXlFn(v){
+    ['xl-basic','xl-mid','xl-adv','xl-macro'].forEach(function(id){
+      var el=document.getElementById(id); if(el) el.classList.remove('sel');
+    });
+    var el=document.getElementById('xl-'+v); if(el) el.classList.add('sel');
+  }
+
+  /* ── PUESTOS DROPDOWN ── */
+    var PUESTOS = {
+    operacion:['Director de Proyecto','Gerente de Proyecto','Coordinador Jr. CSA','Coordinador Sr. CSA','Coordinador Jr. MEP','Coordinador Sr. MEP','Coordinador Mr. MEP','Control Documental','Gerente BIM','Coordinador BIM','Gerente Lean','Coordinador Lean'],
+    administracion:['Gerente Administrativo','Coordinador de Prestaciones','Coordinador de Cuentas por Cobrar','Practicante'],
+    rh:['Gerente de Recursos Humanos','Coordinador de Recursos Humanos','Coordinador de Reclutamiento','Practicante'],
+    oap:['Gerente de OAP','Coordinador MEP','Coordinador CSA','Gerente de Costos','Coordinador de Costos','Gerente BIM'],
+    negocios:['Gerente de Desarrollo de Negocios','Analista Comercial','Ejecutivo de Cuentas']
+  };
+  function filtrarPuestosFn(grupo) {
+    var sel=document.getElementById('sel-puesto'); if(!sel) return;
+    sel.innerHTML='<option value="">Selecciona un puesto</option>';
+    if(!grupo||!PUESTOS[grupo]) return;
+    PUESTOS[grupo].forEach(function(p){ var o=document.createElement('option'); o.value=o.textContent=p; sel.appendChild(o); });
+  }
+  function rhFiltrarPuestosFn(grupo) {
+    var sel=document.getElementById('rh-sel-puesto'); if(!sel) return;
+    sel.innerHTML='<option value="">Selecciona un puesto</option>';
+    if(!grupo||!PUESTOS[grupo]) return;
+    PUESTOS[grupo].forEach(function(p){ var o=document.createElement('option'); o.value=o.textContent=p; sel.appendChild(o); });
+  }
+
+  /* ── MISC ── */
+  function toggleChipFn(el){ el.classList.toggle('active'); }
+  function toggleMenuFn(){ var m=document.getElementById('mobileMenu'); if(m) m.classList.toggle('open'); }
+  function showTabFn(id,el) {
+    document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+    var tc=document.getElementById('tab-'+id); if(tc) tc.classList.add('active');
+    if(el) el.classList.add('active');
+  }
+
+  /* ── KEYBOARD ── */
+  document.addEventListener('keydown', function(e) {
+    if(e.key==='Enter') {
+      var loginView=document.getElementById('view-rh-login');
+      if(loginView&&loginView.classList.contains('active')) doLoginFn();
+    }
+    if(e.key==='Escape') { closeModalFn(); closeDetailFn(); closeCandidateFn(); }
+  });
+
+  /* ── PUBLIC API ── */
+  return {
+    goToLanding:goToLanding, goToVacantes:goToVacantes, goToEnviarCV:goToEnviarCV,
+    goToRHLogin:goToRHLogin, goToRHPanel:goToRHPanel, goToCandidato:goToCandidato,
+    doLoginFn:doLoginFn,
+    showViewFn:showViewFn, showVacanteDetailFn:showVacanteDetailFn,
+    openNewVacanteFn:openNewVacanteFn, closeVacanteModalFn:closeVacanteModalFn,
+    openCandidateFn:openCandidateFn, closeCandidateFn:closeCandidateFn,
+    selectStatusFn:selectStatusFn, addNoteFn:addNoteFn, exportExcelFn:exportExcelFn,
+    openDetailFn:openDetailFn, closeDetailFn:closeDetailFn,
+    openModalFn:openModalFn, closeModalFn:closeModalFn, goStepFn:goStepFn,
+    handleUploadFn:handleUploadFn, submitFormFn:submitFormFn,
+    updatePctFn:updatePctFn, addLangFn:addLangFn, toggleSwFn:toggleSwFn, selXlFn:selXlFn,
+    filtrarPuestosFn:filtrarPuestosFn, rhFiltrarPuestosFn:rhFiltrarPuestosFn,
+    toggleChipFn:toggleChipFn, toggleMenuFn:toggleMenuFn, showTabFn:showTabFn,
+  };
+})();
+
+/* Global shortcuts so inline onclick="" still work */
+function toggleMenu(){ ESCALA.toggleMenuFn(); }
+function goToLanding()   { ESCALA.goToLanding(); }
+function goToVacantes()  { ESCALA.goToVacantes(); }
+function goToEnviarCV()  { ESCALA.goToEnviarCV(); }
+function goToRHLogin()   { ESCALA.goToRHLogin(); }
+function doLogin()       { ESCALA.doLoginFn(); }
+
+</script>
+</body>
+</html>
